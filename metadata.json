@@ -1,0 +1,6 @@
+{
+  "name": "SizeConverterGlobal.com",
+  "description": "Global apparel, shoe, bra, ring, hat, glove, belt, and brand-to-brand size converter portal with live measurement sliders, 40-language localization, and a printable family size vault.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

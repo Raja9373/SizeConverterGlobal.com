@@ -1,0 +1,72 @@
+import type { TranslationDict } from './types';
+
+export const EN_DICT: TranslationDict = {
+  nav: {
+    shoes: 'Shoes',
+    clothing: 'Clothing',
+    brands: 'Brands',
+    vault: 'Family Vault',
+    guides: 'Guides',
+  },
+  categories: {
+    shoes: 'Footwear',
+    clothing: 'Clothing',
+    bra: 'Bra Sizes',
+    ring: 'Ring Sizes',
+    hat: 'Hats / Caps',
+    glove: 'Gloves',
+    belt: 'Belts',
+  },
+  converter: {
+    fromRegion: 'From Region',
+    toRegion: 'Convert To',
+    selectSize: 'Your Size',
+    swap: 'Swap regions',
+    copyLink: 'Copy Result Link',
+    copied: 'Link Copied',
+    saveToVault: 'Save to Vault',
+    saved: 'Saved to Vault',
+    embedWidget: 'Embed',
+    allRegionsTitle: 'Instant Multi-Region Equivalent',
+    quickAnswerLabel: 'Quick Answer',
+    resultSummary: 'Exact conversion match',
+  },
+  ruler: {
+    title: 'Live Measurement Ruler',
+    subtitle: 'Slide your exact measurement in cm or inches to lock the closest regional size.',
+    recommendedSize: 'Recommended',
+  },
+  brands: {
+    title: 'Brand-to-Brand Fit Matcher',
+    subtitle: 'Compare real sizing cuts and fit offsets across global footwear and apparel brands.',
+    currentBrand: 'Current Brand',
+    targetBrand: 'Target Brand',
+    yourSize: 'Current Size',
+    recommendedFit: 'Recommended Match',
+  },
+  table: {
+    title: 'Full Regional Conversion Chart',
+    clickHint: 'Tap any row to highlight and sync the converter.',
+  },
+  vault: {
+    title: 'Family Size Vault',
+    subtitle: 'Store sizes for yourself, partner, and kids privately in this browser — zero signup needed.',
+    addMember: 'Add Size Entry',
+    printCard: 'Print Size Card',
+    downloadPng: 'Save PNG Card',
+    emptyTitle: 'No saved family sizes yet',
+    emptyDesc: 'Save your current converter result or add a family member below to build a printable shopping card.',
+    localNote: 'Stored locally in your browser via localStorage. Never uploaded.',
+  },
+  sections: {
+    faqTitle: 'Frequently Asked Questions',
+    adjacentTitle: 'Adjacent Sizes',
+    trendingTitle: 'Trending Conversions',
+  },
+  banner: {
+    switchPrompt: 'We detected your browser language prefers',
+    switchBtn: 'Switch Language',
+    dismissBtn: 'Keep English',
+  },
+  searchLanguage: 'Search 40 languages...',
+};

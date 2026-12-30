@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Disallow duplicate embed widget URLs from indexing
+Disallow: /*?*embed=true
+
+Sitemap: https://www.sizeconverterglobal.com/sitemap.xml
