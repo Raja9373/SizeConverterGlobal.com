@@ -8,12 +8,15 @@ import { Footer } from './components/Footer';
 import { GeoBanner } from './components/GeoBanner';
 import { Header } from './components/Header';
 import { LegalContent } from './components/LegalContent';
+import { PrintableSizers } from './components/PrintableSizers';
 import { UniversalConverter } from './components/UniversalConverter';
 import { VisualRuler } from './components/VisualRuler';
 import { getDataset, getSubCategory } from './data';
+import { INSEAM_TIERS, MATERNITY_TRIMESTER_GUIDE } from './data/kidsMaternityPetite';
 import {
   findRouteConfig,
   TRENDING_GLOBAL_CONVERSIONS,
+  TRENDING_KIDS_PRINTABLE_LINKS,
   TRENDING_PLUS_SIZE_CONVERSIONS,
 } from './data/seoRoutes';
 import {
@@ -64,6 +67,9 @@ function parseInitialParams() {
     'clothing',
     'plus-size',
     'big-tall',
+    'kids',
+    'maternity',
+    'petite-tall',
     'bra',
     'ring',
     'hat',
@@ -516,6 +522,11 @@ export default function App() {
 
               {currentRoute.isLegalPage ? (
                 <LegalContent route={currentRoute} />
+              ) : currentRoute.pageType === 'sizer' ? (
+                <>
+                  <PrintableSizers defaultTab={currentRoute.defaultSizerTab ?? 'ring'} />
+                  <AdSlot slotId="1002003001" format="horizontal" hidden={hideAds} />
+                </>
               ) : (
                 <>
                   {/* 1. Universal Instant Size Converter (Hero Tool) */}
@@ -582,6 +593,55 @@ export default function App() {
                     />
                   </div>
 
+                  {/* Specialized Maternity Trimester Shift / Petite & Tall Inseam Quick Reference */}
+                  {category === 'maternity' && (
+                    <section className="no-print rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+                      <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                        Maternity Bra &amp; Belly-Band Transition by Trimester
+                      </h2>
+                      <div className="mt-4 overflow-x-auto">
+                        <table className="w-full border-collapse text-sm">
+                          <thead>
+                            <tr className="border-b border-slate-200 text-start text-xs font-semibold text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                              <th className="py-2 pe-4 text-start">Stage</th>
+                              <th className="py-2 px-3 text-start">Band Shift</th>
+                              <th className="py-2 px-3 text-start">Cup Shift</th>
+                              <th className="py-2 ps-3 text-start">Belly / Fit Guidance</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {MATERNITY_TRIMESTER_GUIDE.map((row) => (
+                              <tr key={row.stage} className="border-b border-slate-100 last:border-0 dark:border-slate-800/70">
+                                <td className="py-2.5 pe-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">{row.stage}</td>
+                                <td className="py-2.5 px-3 font-mono text-xs text-emerald-700 dark:text-emerald-400 whitespace-nowrap">{row.bandShift}</td>
+                                <td className="py-2.5 px-3 font-mono text-xs text-indigo-700 dark:text-indigo-400 whitespace-nowrap">{row.cupShift}</td>
+                                <td className="py-2.5 ps-3 text-xs text-slate-600 dark:text-slate-400">{row.bellyNote}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  )}
+
+                  {category === 'petite-tall' && (
+                    <section className="no-print rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+                      <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                        Inseam Length Guide (Short, Regular, Long &amp; Extra Long)
+                      </h2>
+                      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        {INSEAM_TIERS.map((tier) => (
+                          <div key={tier.label} className="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+                            <div className="text-xs font-semibold text-slate-900 dark:text-white">{tier.label}</div>
+                            <div className="num-tabular mt-1 font-mono text-base font-bold text-emerald-700 dark:text-emerald-400">{tier.rangeIn}</div>
+                            <div className="num-tabular font-mono text-xs text-slate-500 dark:text-slate-400">{tier.rangeCm}</div>
+                            <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{tier.height}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  )}
+
                   {/* AdSense Slot 2: Between Table and FAQs */}
                   <AdSlot slotId="1002003002" format="rectangle" hidden={hideAds} />
 
@@ -626,7 +686,7 @@ export default function App() {
               </section>
 
               {/* 6.5. Adjacent Sizes & Related Brands Interactive Hop Bar */}
-              {!currentRoute.isLegalPage && (
+              {!currentRoute.isLegalPage && currentRoute.pageType !== 'sizer' && (
                 <section
                   aria-label="Adjacent Sizes & Related Brands"
                   className="no-print rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
@@ -640,7 +700,16 @@ export default function App() {
                         Jump cleanly between neighboring sizes or compare competing brand lasts.
                       </p>
                     </div>
-                    {category === 'shoes' && (
+                    {category === 'kids' ? (
+                      <a
+                        href="/pin-kids-shoe-chart.png"
+                        download="sizeconverterglobal-kids-shoe-chart.png"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 self-start"
+                      >
+                        <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        Save Pinterest Kids Shoe Chart (PNG)
+                      </a>
+                    ) : category === 'shoes' ? (
                       <a
                         href="/pin-shoe-chart.png"
                         download="sizeconverterglobal-shoe-chart.png"
@@ -649,7 +718,7 @@ export default function App() {
                         <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                         Save Pinterest Shoe Chart (PNG)
                       </a>
-                    )}
+                    ) : null}
                   </div>
 
                   {/* Adjacent size quick stepper */}
@@ -798,6 +867,36 @@ export default function App() {
                       ))}
                     </div>
                   </div>
+                  <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                      <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                        Kids, Maternity, Petite/Tall &amp; Printable Sizers
+                      </h3>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        Family sizing guides &amp; 1:1 print-calibrated rulers
+                      </span>
+                    </div>
+                    <div className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
+                      {TRENDING_KIDS_PRINTABLE_LINKS.map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNavigate(item.href);
+                          }}
+                          className="group flex flex-col border-b border-slate-100 py-2.5 last:border-0 lg:last:border-b dark:border-slate-800/70"
+                        >
+                          <span className="text-sm font-medium text-slate-900 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-400 transition-colors">
+                            {item.label}
+                          </span>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                            {item.meta}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 </section>
               )}
 
@@ -881,12 +980,12 @@ export default function App() {
                         { label: 'Clothing Size Converter', path: '/clothing-size-converter/' },
                         { label: 'Plus Size Converter', path: '/plus-size-converter/' },
                         { label: 'Big & Tall Size Chart', path: '/plus-size-converter/big-and-tall-chart/' },
-                        { label: 'Torrid Size Chart (00–6)', path: '/plus-size-converter/torrid-size-chart/' },
+                        { label: 'Kids & Baby Converter', path: '/kids-size-converter/' },
+                        { label: 'Maternity Converter', path: '/maternity-size-converter/' },
+                        { label: 'Petite & Tall Chart', path: '/petite-tall-size-converter/' },
+                        { label: 'Printable Sizers Hub', path: '/printable-sizers/' },
                         { label: 'Bra Size Converter', path: '/bra-size-converter/' },
                         { label: 'Ring Size Converter', path: '/ring-size-converter/' },
-                        { label: 'Hat Size Converter', path: '/hat-size-converter/' },
-                        { label: 'Glove Size Converter', path: '/glove-size-converter/' },
-                        { label: 'Belt Size Converter', path: '/belt-size-converter/' },
                       ].map((link) => (
                         <a
                           key={link.path}

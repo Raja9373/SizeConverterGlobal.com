@@ -32,6 +32,17 @@ export const TRENDING_PLUS_SIZE_CONVERSIONS = [
   { label: 'Plus Size Bra (38–54)', href: '/plus-size-converter/plus-size-bra-chart/', meta: 'Bands 38–54 · D–K' },
 ];
 
+export const TRENDING_KIDS_PRINTABLE_LINKS = [
+  { label: 'Kids & Baby Converter', href: '/kids-size-converter/', meta: 'Clothes & Shoes' },
+  { label: 'Baby Clothes Chart', href: '/kids-size-converter/baby-clothes-chart/', meta: 'Preemie–5T · kg/cm' },
+  { label: 'Kids Shoe Size Chart', href: '/kids-size-converter/kids-shoe-size-chart/', meta: 'Crib 0C–Youth 7Y' },
+  { label: 'Maternity Converter', href: '/maternity-size-converter/', meta: 'XS–4XL & Nursing Bra' },
+  { label: 'Petite & Tall Chart', href: '/petite-tall-size-converter/', meta: '0P–18P · Inseams' },
+  { label: 'Printable Sizers Hub', href: '/printable-sizers/', meta: 'Ring · Foot · Tape' },
+  { label: 'Calibrated Ring Sizer', href: '/printable-sizers/ring-sizer/', meta: '85.6 mm Card Scale' },
+  { label: 'Foot Measuring Chart', href: '/printable-sizers/foot-measuring-chart/', meta: 'A4 / US Letter PDF' },
+];
+
 const SHARED_TRENDING = TRENDING_GLOBAL_CONVERSIONS.slice(0, 6);
 
 export const SEO_ROUTES: SeoRouteConfig[] = [
@@ -1205,6 +1216,337 @@ export const SEO_ROUTES: SeoRouteConfig[] = [
       { label: 'Plus Size Hub', href: '/plus-size-converter/', meta: 'All Scales' },
     ],
     trendingLinks: TRENDING_PLUS_SIZE_CONVERSIONS.slice(0, 6),
+  },
+  // Phase 3: Kids / Baby / Toddler, Maternity, Petite / Tall & Printable Sizers
+  {
+    path: '/kids-size-converter/',
+    pageType: 'hub',
+    category: 'kids',
+    subCategory: 'baby-clothes',
+    defaultFrom: 'us',
+    defaultTo: 'eu',
+    defaultValIndex: 4,
+    h1: 'Kids, Baby & Toddler Size Converter (Clothes & Shoes)',
+    title: 'Kids, Baby & Toddler Size Converter – Clothes & Shoes',
+    description:
+      'Convert baby, toddler, and kids clothing (Preemie–16) and shoe sizes (0C–7Y) across US, UK, EU, JP, AU, CN, and India with height and weight charts.',
+    quickAnswer:
+      'European children’s clothing labels map directly to **body height in centimeters** (e.g., **6–12M = EU 74–80 cm**, **3T = EU 98 cm**, **Kids 8 = EU 128–134 cm**). For shoes, add **+0.5 to 1.0 cm** of toe growth room beyond bare foot length.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Kids Size Converter', path: '/kids-size-converter/' },
+    ],
+    faqs: [
+      {
+        question: 'Should I shop kids clothing by age or by height in centimeters?',
+        answer:
+          'Height in centimeters is far more accurate than age labels because children of the same age vary widely in torso length and weight.',
+      },
+      {
+        question: 'How fast do toddler feet grow?',
+        answer:
+          'Between ages 1 and 3, toddler feet typically jump one half-size every 3 to 4 months, so re-measure bare foot length each season.',
+      },
+      {
+        question: 'When does a child transition from C/Youth sizes to adult shoes?',
+        answer:
+          'Kids Big Kid size 7Y (25.4 cm) matches Men’s US 7 and Women’s US 8.5, where most athletic brands transition into adult lasts.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Baby Clothes Chart', href: '/kids-size-converter/baby-clothes-chart/', meta: 'Preemie–5T' },
+      { label: 'Kids Shoe Size Chart', href: '/kids-size-converter/kids-shoe-size-chart/', meta: '0C–7Y' },
+      { label: 'Printable Foot Chart', href: '/printable-sizers/foot-measuring-chart/', meta: 'A4 / Letter' },
+    ],
+    trendingLinks: TRENDING_KIDS_PRINTABLE_LINKS.slice(2, 8),
+  },
+  {
+    path: '/kids-size-converter/baby-clothes-chart/',
+    pageType: 'converter',
+    category: 'kids',
+    subCategory: 'baby-clothes',
+    defaultFrom: 'us',
+    defaultTo: 'eu',
+    defaultValIndex: 4,
+    h1: 'Baby & Toddler Clothes Size Chart (Preemie to 5T)',
+    title: 'Baby Clothes Size Chart – Newborn to 5T by Weight & CM',
+    description:
+      'Complete baby and toddler clothing chart mapping Preemie, 0–3M, 6–12M, 18–24M, and 2T–5T across US, UK, EU height cm, JP, AU, CN, and weight kg/lbs.',
+    quickAnswer:
+      'A **0–3M baby outfit** fits roughly **4.0–5.7 kg (9–12.5 lbs)** and **54–62 cm (EU 56–62)** height, while a **Toddler 2T** fits **13–14.5 kg (29–32 lbs)** and **EU 92 cm**. When between sizes, pick the taller size to accommodate diapers.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Kids Size Converter', path: '/kids-size-converter/' },
+      { name: 'Baby Clothes Chart', path: '/kids-size-converter/baby-clothes-chart/' },
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between 24M and 2T?',
+        answer:
+          '24M (18–24M) is cut wider at the seat for bulky diapers and slightly shorter in length, while 2T is slimmer and longer for newly potty-training toddlers.',
+      },
+      {
+        question: 'What do EU baby clothing numbers like 62, 68, and 74 mean?',
+        answer:
+          'They correspond directly to the baby’s maximum height in centimeters—for example, EU 74 fits babies up to roughly 74 cm (29 inches) tall.',
+      },
+      {
+        question: 'What is AU 0000 and 000 in US baby sizes?',
+        answer:
+          'Australian 0000 equals Newborn (50 cm), 000 equals 0–3M, 00 equals 3–6M, and size 0 equals 6–12M.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Kids Shoe Size Chart', href: '/kids-size-converter/kids-shoe-size-chart/', meta: '0C–7Y' },
+      { label: 'Kids & Baby Hub', href: '/kids-size-converter/', meta: 'All Ages' },
+      { label: 'Maternity Converter', href: '/maternity-size-converter/', meta: 'Expecting Moms' },
+    ],
+    trendingLinks: TRENDING_KIDS_PRINTABLE_LINKS.slice(0, 6),
+  },
+  {
+    path: '/kids-size-converter/kids-shoe-size-chart/',
+    pageType: 'converter',
+    category: 'kids',
+    subCategory: 'kids-shoes',
+    defaultFrom: 'us',
+    defaultTo: 'eu',
+    defaultValIndex: 2,
+    h1: 'Kids Shoe Size Chart – Crib, Toddler & Youth (0C–7Y)',
+    title: 'Kids Shoe Size Chart – Crib, Toddler & Youth US to EU',
+    description:
+      'Convert baby crib (0–12M), toddler (1C–10C), little kid (10.5C–3Y), and big kid (3.5Y–7Y) shoe sizes across US, UK, EU, CM, JP, and growth room tips.',
+    quickAnswer:
+      'Kids US shoes progress from **Crib (0C–3C)** to **Toddler (4C–10C)**, **Little Kid (10.5C–3Y)**, and **Big Kid (3.5Y–7Y)**. A **12C Little Kid** equals **UK 11, EU 29.5, and 18.1 cm** foot length—always allow **+0.8–1.0 cm** extra toe room.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Kids Size Converter', path: '/kids-size-converter/' },
+      { name: 'Kids Shoe Size Chart', path: '/kids-size-converter/kids-shoe-size-chart/' },
+    ],
+    faqs: [
+      {
+        question: 'How much growing room should kids shoes have?',
+        answer:
+          'Leave 0.5 cm for soft crib shoes and roughly 0.8 to 1.0 cm (about a thumb width) for toddlers and growing school-age walkers.',
+      },
+      {
+        question: 'What does the C and Y mean on kids shoe boxes?',
+        answer:
+          'C stands for Child (infant/toddler through 13.5C) and Y stands for Youth (Big Kids 1Y through 7Y). After 13.5C, the next size up is 1Y.',
+      },
+      {
+        question: 'Is a Big Kid 6Y the same as Women’s 7.5?',
+        answer:
+          'Yes. Subtract 1.5 from a Women’s US shoe size to find the matching Big Kid Youth (Y) size when feet are 22.9 cm to 25.4 cm long.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Baby Clothes Chart', href: '/kids-size-converter/baby-clothes-chart/', meta: 'Preemie–5T' },
+      { label: 'Printable Foot Chart', href: '/printable-sizers/foot-measuring-chart/', meta: 'A4 / Letter' },
+      { label: 'Kids & Baby Hub', href: '/kids-size-converter/', meta: 'All Ages' },
+    ],
+    trendingLinks: TRENDING_KIDS_PRINTABLE_LINKS.slice(0, 6),
+  },
+  {
+    path: '/maternity-size-converter/',
+    pageType: 'converter',
+    category: 'maternity',
+    subCategory: 'maternity-apparel',
+    defaultFrom: 'us',
+    defaultTo: 'uk',
+    defaultValIndex: 2,
+    h1: 'Maternity Size Converter & Trimester Bra Shift Guide',
+    title: 'Maternity Size Converter – Pre-Pregnancy to US, UK, EU',
+    description:
+      'Convert your pre-pregnancy size to maternity dresses, tops, and jeans (XS–4XL) across US, UK, EU, AU, and India plus trimester bra band shift guides.',
+    quickAnswer:
+      'Most maternity brands are engineered around your **pre-pregnancy size**: if you wore **US M (8–10)** before pregnancy, buy **Maternity M (UK 12–14, EU 40–42)**. Expect bra bands to expand **+1 to +2 sizes** and cups **+1 to +2 letters** by trimester 3.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Maternity Size Converter', path: '/maternity-size-converter/' },
+    ],
+    faqs: [
+      {
+        question: 'Should I size up when buying maternity clothes?',
+        answer:
+          'Generally no. Dedicated maternity garments already add extra front drape, elastic side ruching, and belly panels based on your pre-pregnancy size.',
+      },
+      {
+        question: 'When should I buy nursing or maternity bras?',
+        answer:
+          'Wait until mid-second trimester for everyday maternity bras, and around weeks 35–38 for nursing bras—choosing a snug fit on the loosest hook.',
+      },
+      {
+        question: 'Over-the-belly vs. under-the-belly maternity jeans—which is better?',
+        answer:
+          'Under-the-belly panels feel cooler in early trimesters and summer, while full over-the-belly bands add extra lower-back support in trimester 3.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Baby Clothes Chart', href: '/kids-size-converter/baby-clothes-chart/', meta: 'Preemie–5T' },
+      { label: 'Plus Size Bra (38–54)', href: '/plus-size-converter/plus-size-bra-chart/', meta: 'D–K Cups' },
+      { label: 'Printable Tape Strip', href: '/printable-sizers/', meta: 'Belly / Chest' },
+    ],
+    trendingLinks: TRENDING_KIDS_PRINTABLE_LINKS.slice(0, 6),
+  },
+  {
+    path: '/petite-tall-size-converter/',
+    pageType: 'converter',
+    category: 'petite-tall',
+    subCategory: 'women-petite',
+    defaultFrom: 'us',
+    defaultTo: 'uk',
+    defaultValIndex: 3,
+    h1: "Women's Petite & Tall Size Converter & Inseam Chart",
+    title: 'Petite & Tall Size Converter – 0P–18P & Inseam Chart',
+    description:
+      "Convert women's Petite (163 cm and under, 0P–18P) and Tall (175 cm and above) sizes across US, UK, and EU with Short, Regular, Long, Extra Long inseams.",
+    quickAnswer:
+      '**Petite (`0P–18P`)** serves frames **5\'4" (163 cm) and under** with **Short 27–28" inseams** and shorter torsos—not smaller waist widths. **Tall** serves frames **5\'9" (175 cm) and above** with **Long 33–34"** or **Extra Long 36"** inseams and **+1.5" sleeve length**.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Petite & Tall Converter', path: '/petite-tall-size-converter/' },
+    ],
+    faqs: [
+      {
+        question: 'Does Petite mean narrower or skinnier than Regular sizes?',
+        answer:
+          'No. A US 8P has the same bust, waist, and hip girth as a Regular US 8—only the vertical proportions (rise, waist height, sleeves, and hem) are shorter.',
+      },
+      {
+        question: 'What inseam length should I buy for Petite, Regular, or Tall?',
+        answer:
+          'Petite/Short averages 27–28" (69–71 cm), Regular averages 30–31" (76–79 cm), Long/Tall averages 33–34" (84–86 cm), and Extra Long reaches 36" (91 cm).',
+      },
+      {
+        question: 'How do US Petite dress sizes convert to UK Petite?',
+        answer:
+          'Add +4 to the US Petite number to match UK Petite—for example, US 6P converts to UK 10P and EU 38P.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Clothing Size Converter', href: '/clothing-size-converter/', meta: 'Regular Fit' },
+      { label: 'Plus Size Converter', href: '/plus-size-converter/', meta: '0X–6X' },
+      { label: 'Big & Tall Chart', href: '/plus-size-converter/big-and-tall-chart/', meta: 'Men LT–4XLT' },
+    ],
+    trendingLinks: TRENDING_KIDS_PRINTABLE_LINKS.slice(0, 6),
+  },
+  {
+    path: '/printable-sizers/',
+    pageType: 'sizer',
+    defaultSizerTab: 'ring',
+    h1: 'Interactive Printable Ring, Foot & Tape Sizers',
+    title: 'Printable Ring, Foot & Tape Sizers – 100% Scale Guides',
+    description:
+      'Free print-calibrated ring sizer (with 85.6 mm credit-card screen calibration), A4 foot length chart, and cut-and-tape waist, chest, and head rulers.',
+    quickAnswer:
+      'Measure accurately at home with zero special tools. Use the **85.60 mm credit-card calibration slider** to size rings **1:1 right on your screen**, or print the **A4 / US Letter foot guide and cut-and-tape cm/inch ruler strips** at exactly **100% scale**.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Printable Sizers', path: '/printable-sizers/' },
+    ],
+    faqs: [
+      {
+        question: 'How do I make sure my printer outputs exact 100% scale?',
+        answer:
+          'In your browser print dialog, set Scale to "100%" or "Actual Size" and turn off "Fit to Page" or "Shrink to Fit". Check the 10 cm line with a ruler after printing.',
+      },
+      {
+        question: 'Why does the ring sizer ask for a credit card?',
+        answer:
+          'Every standard bank/ID card follows ISO/IEC 7810 ID-1 width (85.60 mm), letting you calibrate any laptop, tablet, or phone screen to true physical scale.',
+      },
+      {
+        question: 'Can I measure my head, waist, or calf with the paper tape strip?',
+        answer:
+          'Yes. Cut along the dashed lines and tape Strips A, B, and C end-to-end to build a continuous 0–150 cm (59 inch) flexible measuring tape.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Calibrated Ring Sizer', href: '/printable-sizers/ring-sizer/', meta: 'US 3–13 / IN 1–28' },
+      { label: 'Foot Measuring Chart', href: '/printable-sizers/foot-measuring-chart/', meta: 'A4 / Letter' },
+      { label: 'Ring Size Converter', href: '/ring-size-converter/', meta: 'Full Matrix' },
+    ],
+    trendingLinks: TRENDING_KIDS_PRINTABLE_LINKS.slice(0, 6),
+  },
+  {
+    path: '/printable-sizers/ring-sizer/',
+    pageType: 'sizer',
+    category: 'ring',
+    defaultSizerTab: 'ring',
+    h1: 'Printable & On-Screen Calibrated Ring Sizer (1:1)',
+    title: 'Printable Ring Sizer – Credit Card Calibrated US/UK/EU',
+    description:
+      'Calibrate your screen with any 85.6 mm credit card to measure your ring 1:1 in US (3–13), UK (F–Z), EU (44–70), and India (1–28) sizes, or print A4.',
+    quickAnswer:
+      'Drag the calibration slider until a standard **85.60 mm credit card** matches the dashed box edge-to-edge. Then lay an existing ring directly over the circles below so the **inside metal edge** aligns cleanly with **US 3–13, UK F–Z, EU 44–70, or India 1–28**.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Printable Sizers', path: '/printable-sizers/' },
+      { name: 'Ring Sizer', path: '/printable-sizers/ring-sizer/' },
+    ],
+    faqs: [
+      {
+        question: 'Should I align the inside or outside edge of my ring with the circle?',
+        answer:
+          'Always align the inner circumference edge of your ring directly over the dark outline of the circle—band thickness does not affect finger size.',
+      },
+      {
+        question: 'What if my ring sits between two circles?',
+        answer:
+          'Choose the slightly larger size, especially for wide bands (6 mm+) or if your fingers swell in warm weather.',
+      },
+      {
+        question: 'Is this accurate on mobile phones and high-DPI laptops?',
+        answer:
+          'Yes—once calibrated against a physical 85.60 mm credit card, Retina/4K and mobile screen densities are automatically corrected.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Ring Size Converter', href: '/ring-size-converter/', meta: 'ISO 8653 Table' },
+      { label: 'Foot Measuring Chart', href: '/printable-sizers/foot-measuring-chart/', meta: 'A4 / Letter' },
+      { label: 'Printable Sizers Hub', href: '/printable-sizers/', meta: 'All 3 Tools' },
+    ],
+    trendingLinks: TRENDING_KIDS_PRINTABLE_LINKS.slice(0, 6),
+  },
+  {
+    path: '/printable-sizers/foot-measuring-chart/',
+    pageType: 'sizer',
+    category: 'shoes',
+    defaultSizerTab: 'foot',
+    h1: 'Printable Foot Measuring Chart (A4 & US Letter CM)',
+    title: 'Printable Foot Measuring Chart – A4 & Letter CM Ruler',
+    description:
+      'Print this free A4 and US Letter foot measuring chart at 100% scale with heel-line markers, cm/inch ticks, and instant Men, Women, and Kids shoe sizes.',
+    quickAnswer:
+      'Print this page at **100% scale (Actual Size)** on **A4 or US Letter paper**. Align the green **HEEL LINE (0 cm)** flat against a wall, stand barefoot with weight even, and mark your longest toe to read exact **cm, inches, Toddler, Women’s, and Men’s shoe sizes**.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Printable Sizers', path: '/printable-sizers/' },
+      { name: 'Foot Measuring Chart', path: '/printable-sizers/foot-measuring-chart/' },
+    ],
+    faqs: [
+      {
+        question: 'Should I stand up or sit down while measuring my foot?',
+        answer:
+          'Always stand upright with your full weight evenly distributed—feet lengthen by roughly 3 to 5 mm under standing load.',
+      },
+      {
+        question: 'When is the best time of day to measure feet?',
+        answer:
+          'Measure in the late afternoon or evening when natural swelling peaks, ensuring your new shoes feel comfortable all day long.',
+      },
+      {
+        question: 'How do I measure a squirmy toddler’s foot?',
+        answer:
+          'Place the printed heel line against a firm wall while your toddler stands briefly, then mark both feet right at the longest toe and buy for the longer one.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Kids Shoe Size Chart', href: '/kids-size-converter/kids-shoe-size-chart/', meta: '0C–7Y' },
+      { label: 'Shoe Size Converter', href: '/shoe-size-converter/', meta: 'Men/Women/Kids' },
+      { label: 'Wide Shoe Width Chart', href: '/plus-size-converter/wide-shoe-width-chart/', meta: '2E / 4E / 6E' },
+    ],
+    trendingLinks: TRENDING_KIDS_PRINTABLE_LINKS.slice(0, 6),
   },
   // Trust & Legal Pages (no ads rendered)
   {

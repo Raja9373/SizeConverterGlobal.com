@@ -1,6 +1,7 @@
 import { beltDataset, gloveDataset, hatDataset } from './accessories';
 import { braDataset } from './bra';
 import { clothingDataset } from './clothing';
+import { kidsDataset, maternityDataset, petiteTallDataset } from './kidsMaternityPetite';
 import { bigTallDataset, plusSizeDataset } from './plusSize';
 import { ringDataset } from './ring';
 import { shoesDataset } from './shoes';
@@ -11,6 +12,9 @@ export const ALL_DATASETS: Record<SizeCategory, CategoryDataset> = {
   clothing: clothingDataset,
   'plus-size': plusSizeDataset,
   'big-tall': bigTallDataset,
+  kids: kidsDataset,
+  maternity: maternityDataset,
+  'petite-tall': petiteTallDataset,
   bra: braDataset,
   ring: ringDataset,
   hat: hatDataset,
@@ -23,6 +27,9 @@ export const CATEGORY_ORDER: SizeCategory[] = [
   'clothing',
   'plus-size',
   'big-tall',
+  'kids',
+  'maternity',
+  'petite-tall',
   'bra',
   'ring',
   'hat',

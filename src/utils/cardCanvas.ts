@@ -119,8 +119,17 @@ export function downloadFamilyCardPng(entries: FamilyMemberSize[]) {
       }
 
       ctx.fillStyle = '#475569';
-      ctx.font = '400 17px "DM Sans", system-ui, sans-serif';
-      ctx.fillText((item.brandNote || '—').slice(0, 14), 900, y + 46);
+      ctx.font = '400 16px "DM Sans", system-ui, sans-serif';
+      ctx.fillText((item.brandNote || '—').slice(0, 14), 900, y + 34);
+      const growthText = [
+        item.ageNote ? item.ageNote.slice(0, 14) : '',
+        item.lastMeasured ? item.lastMeasured : '',
+      ].filter(Boolean);
+      if (growthText.length > 0) {
+        ctx.fillStyle = '#059669';
+        ctx.font = '500 12px "JetBrains Mono", monospace';
+        ctx.fillText(growthText.join(' · ').slice(0, 18), 900, y + 58);
+      }
 
       y += rowHeight;
     });

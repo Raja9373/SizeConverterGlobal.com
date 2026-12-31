@@ -29,6 +29,10 @@ check(
   fs.existsSync(path.join(root, 'public', 'pin-shoe-chart.png')),
   'Missing public/pin-shoe-chart.png'
 );
+check(
+  fs.existsSync(path.join(root, 'public', 'pin-kids-shoe-chart.png')),
+  'Missing public/pin-kids-shoe-chart.png'
+);
 
 // 2. Validate sitemap index & split files
 const sitemapPath = path.join(root, 'public', 'sitemap.xml');
@@ -106,6 +110,8 @@ for (const sampleRoute of [
   'brand-size/crocs-size-chart',
   'plus-size-converter',
   'plus-size-converter/torrid-size-chart',
+  'kids-size-converter/kids-shoe-size-chart',
+  'printable-sizers/ring-sizer',
 ]) {
   const p = path.join(root, 'dist', sampleRoute, 'index.html');
   check(fs.existsSync(p), `Missing prerendered dist/${sampleRoute}/index.html`);

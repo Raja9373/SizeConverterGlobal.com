@@ -3,6 +3,9 @@ export type SizeCategory =
   | 'clothing'
   | 'plus-size'
   | 'big-tall'
+  | 'kids'
+  | 'maternity'
+  | 'petite-tall'
   | 'bra'
   | 'ring'
   | 'hat'
@@ -118,6 +121,9 @@ export interface FamilyMemberSize {
   hipCm?: string;
   shoeWidth?: string;
   calfCm?: string;
+  /** Optional Kids Growth Tracker fields */
+  ageNote?: string;
+  lastMeasured?: string;
   updatedAt: string;
 }
 
@@ -141,8 +147,9 @@ export interface SeoRouteConfig {
   defaultBrandFrom?: string;
   defaultBrandTo?: string;
   defaultValIndex?: number;
+  defaultSizerTab?: 'ring' | 'foot' | 'tape';
   isLegalPage?: boolean;
-  pageType: 'hub' | 'converter' | 'brand' | 'legal';
+  pageType: 'hub' | 'converter' | 'brand' | 'legal' | 'sizer';
   h1: string;
   /** Strictly 50–62 characters */
   title: string;

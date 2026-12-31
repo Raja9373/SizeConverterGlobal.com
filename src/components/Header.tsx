@@ -99,6 +99,16 @@ export function Header({
             {dict.nav.plusSize}
           </a>
           <a
+            href="/printable-sizers/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/printable-sizers/');
+            }}
+            className="whitespace-nowrap shrink-0 py-1 hover:text-slate-900 hover:underline hover:underline-offset-4 dark:hover:text-white transition-colors"
+          >
+            {dict.nav.sizers}
+          </a>
+          <a
             href="/brand-size/nike-to-adidas/"
             onClick={(e) => {
               e.preventDefault();

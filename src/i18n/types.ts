@@ -3,6 +3,7 @@ export interface TranslationDict {
     shoes: string;
     clothing: string;
     plusSize: string;
+    sizers: string;
     brands: string;
     vault: string;
     guides: string;
@@ -12,6 +13,9 @@ export interface TranslationDict {
     clothing: string;
     'plus-size': string;
     'big-tall': string;
+    kids: string;
+    maternity: string;
+    'petite-tall': string;
     bra: string;
     ring: string;
     hat: string;

@@ -63,6 +63,8 @@ for (const route of [
   '/brand-size/nike-to-adidas/',
   '/plus-size-converter/',
   '/plus-size-converter/torrid-size-chart/',
+  '/kids-size-converter/kids-shoe-size-chart/',
+  '/printable-sizers/ring-sizer/',
 ]) {
   await checkRoute200(route, ({ contentType, body }) => {
     if (!contentType.includes('text/html')) {
@@ -122,7 +124,7 @@ await checkRoute200('/sitemap.xml', ({ contentType, body }) => {
 });
 
 // 4. Visual social assets
-for (const asset of ['/og-image.png', '/pin-shoe-chart.png']) {
+for (const asset of ['/og-image.png', '/pin-shoe-chart.png', '/pin-kids-shoe-chart.png']) {
   await checkRoute200(asset, ({ contentType }) => {
     if (contentType.includes('image/png')) {
       pass(`${asset} served with image/png`);
