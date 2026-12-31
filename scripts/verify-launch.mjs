@@ -171,14 +171,38 @@ if (fs.existsSync(distIndex)) {
   );
 }
 const distSampleShoe = path.join(root, 'dist', 'shoe-size-converter', 'index.html');
+const REQUIRED_OG_TAGS = [
+  'property="og:type" content="website"',
+  'property="og:site_name" content="SizeConverterGlobal"',
+  'property="og:image" content="https://www.sizeconverterglobal.com/og-image.jpg"',
+  'property="og:image:secure_url" content="https://www.sizeconverterglobal.com/og-image.jpg"',
+  'property="og:image:type" content="image/jpeg"',
+  'property="og:image:width" content="1200"',
+  'property="og:image:height" content="630"',
+  'property="og:image:alt" content="SizeConverterGlobal — Global Shoe, Clothing, Bra, Ring &amp; Plus Size Converter"',
+  'name="twitter:card" content="summary_large_image"',
+  'name="twitter:image" content="https://www.sizeconverterglobal.com/og-image.jpg"',
+];
+if (fs.existsSync(distIndex)) {
+  const dHtml = fs.readFileSync(distIndex, 'utf8');
+  for (const tag of REQUIRED_OG_TAGS) {
+    check(dHtml.includes(tag), `dist/index.html missing OG/Twitter tag: ${tag}`);
+  }
+}
 if (fs.existsSync(distSampleShoe)) {
   const sHtml = fs.readFileSync(distSampleShoe, 'utf8');
+  for (const tag of REQUIRED_OG_TAGS) {
+    check(sHtml.includes(tag), `dist/shoe-size-converter/index.html missing OG/Twitter tag: ${tag}`);
+  }
   check(
-    sHtml.includes('property="og:image" content="https://www.sizeconverterglobal.com/og-image.jpg"') &&
-      sHtml.includes('property="og:image:width" content="1200"') &&
-      sHtml.includes('property="og:image:height" content="630"'),
-    'dist/shoe-size-converter/index.html missing absolute og:image / width / height tags'
+    sHtml.includes('property="og:url" content="https://www.sizeconverterglobal.com/shoe-size-converter/"'),
+    'dist/shoe-size-converter/index.html missing exact route og:url'
   );
+}
+if (fs.existsSync(ogJpgPath)) {
+  const buf = fs.readFileSync(ogJpgPath);
+  check(buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff, 'public/og-image.jpg is not a valid JPEG file');
+  check(buf.byteLength < 200 * 1024, `public/og-image.jpg size ${buf.byteLength} bytes exceeds 200 KB target`);
 }
 const distAr = path.join(root, 'dist', 'ar', 'index.html');
 check(fs.existsSync(distAr), 'Missing dist/ar/index.html');
@@ -222,6 +246,20 @@ if (fs.existsSync(vercelPath)) {
     const v = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
     check(Array.isArray(v.redirects) && v.redirects.length > 0, 'vercel.json missing redirects');
     check(Array.isArray(v.rewrites) && v.rewrites.length > 0, 'vercel.json missing rewrites');
+    const spaIdx = v.rewrites.findIndex((r) => r.destination === '/index.html');
+    const ogJpgIdx = v.rewrites.findIndex((r) => r.source === '/og-image.jpg');
+    const ogPngIdx = v.rewrites.findIndex((r) => r.source === '/og-image.png');
+    check(ogJpgIdx >= 0 && (spaIdx === -1 || ogJpgIdx < spaIdx), 'vercel.json must rewrite /og-image.jpg before SPA fallback');
+    check(ogPngIdx >= 0 && (spaIdx === -1 || ogPngIdx < spaIdx), 'vercel.json must rewrite /og-image.png before SPA fallback');
+    const ogJpgHeaders = (v.headers || []).find((h) => h.source === '/og-image\\.jpg');
+    check(
+      Boolean(ogJpgHeaders?.headers?.some((h) => h.key === 'Content-Type' && h.value === 'image/jpeg')),
+      'vercel.json missing Content-Type: image/jpeg header for /og-image.jpg'
+    );
+    check(
+      Boolean(ogJpgHeaders?.headers?.some((h) => h.key === 'Cache-Control' && h.value.includes('max-age=86400'))),
+      'vercel.json missing public Cache-Control header for /og-image.jpg'
+    );
   } catch (e) {
     errors.push(`Invalid vercel.json: ${e.message}`);
   }
@@ -235,5 +273,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Launch verification PASSED (${titles.length} routes, 41 hreflang entries, /ar/ RTL, og-image.png, pin-shoe-chart.png, ads.txt, robots.txt, sitemap.xml, vercel.json, .npmrc verified).`
+  `Launch verification PASSED (${titles.length} routes, 41 hreflang entries, /ar/ RTL, og-image.jpg, og-image.png, pin-shoe-chart.png, ads.txt, robots.txt, sitemap.xml, vercel.json, .npmrc verified).`
 );
