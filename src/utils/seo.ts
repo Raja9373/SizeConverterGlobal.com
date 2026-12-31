@@ -101,14 +101,29 @@ export function applyDynamicSeo(route: SeoRouteConfig, locale: string) {
   xDefault.setAttribute('data-seo-hreflang', 'true');
   document.head.appendChild(xDefault);
 
-  // Structured data JSON-LD: WebApplication, BreadcrumbList, FAQPage, Organization
+  // Remove static placeholder Org schema so crawlers never see duplicate Organization nodes
+  document.getElementById('static-org-schema')?.remove();
+
+  // Structured data JSON-LD: Organization, WebSite, WebApplication, BreadcrumbList, FAQPage
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'Organization',
-      name: 'SizeConverterGlobal.com',
+      '@id': `${SITE_ORIGIN}/#organization`,
+      name: 'SizeConverterGlobal',
       url: `${SITE_ORIGIN}/`,
+      logo: `${SITE_ORIGIN}/icon-512.png`,
       description:
-        'Global apparel, shoe, bra, ring, hat, glove, belt, and brand-to-brand size converter portal.',
+        'Global apparel, shoe, bra, ring, hat, glove, belt, plus-size, kids, maternity, and brand-to-brand size conversion reference portal.',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_ORIGIN}/#website`,
+      url: `${SITE_ORIGIN}/`,
+      name: 'SizeConverterGlobal',
+      inLanguage: localeMeta.code,
+      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+      description:
+        'Metric-anchored international size converters and brand fit intelligence charts across 40 languages.',
     },
     {
       '@type': 'WebApplication',
@@ -118,6 +133,8 @@ export function applyDynamicSeo(route: SeoRouteConfig, locale: string) {
       operatingSystem: 'All',
       inLanguage: localeMeta.code,
       description: route.description,
+      dateModified: route.lastVerified ?? '2026-12-31',
+      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
       offers: {
         '@type': 'Offer',
         price: '0',

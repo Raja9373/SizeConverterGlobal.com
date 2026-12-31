@@ -115,8 +115,8 @@ export function Footer({ onNavigate }: FooterProps) {
               SizeConverter<span className="text-emerald-600 dark:text-emerald-400">Global</span>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400 max-w-xs">
-              Static, privacy-first international sizing charts across 12 regional scales, Plus
-              Size &amp; Big &amp; Tall, 47 global brands, and 40 languages. No signup required.
+              Static, privacy-first international sizing charts across 12+ regional scales, Plus
+              Size &amp; Big &amp; Tall, 48 brand fit profiles, and 40 languages. No signup required.
             </p>
           </div>
 
@@ -149,6 +149,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="text-xs font-semibold text-slate-900 dark:text-white">Company &amp; Legal</h3>
             {navLink('About Us', '/about/')}
             {navLink('Methodology', '/methodology/')}
+            {navLink('Editorial Policy', '/editorial-policy/')}
             {navLink('Privacy Policy', '/privacy-policy/')}
             {navLink('Terms of Service', '/terms/')}
             {navLink('Contact', '/contact/')}

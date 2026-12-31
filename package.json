@@ -8,6 +8,7 @@
     "build": "node scripts/generate-sitemaps.mjs && vite build && node scripts/prerender-routes.mjs",
     "sitemap": "node scripts/generate-sitemaps.mjs",
     "verify": "node scripts/verify-launch.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
     "smoke:live": "node scripts/smoke-test-live.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",

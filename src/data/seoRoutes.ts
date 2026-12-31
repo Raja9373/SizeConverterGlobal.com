@@ -1560,7 +1560,7 @@ export const SEO_ROUTES: SeoRouteConfig[] = [
     description:
       'Learn how SizeConverterGlobal.com builds fast, zero-tracking, multilingual shoe, clothing, bra, ring, and brand-to-brand size conversion tools.',
     quickAnswer:
-      '**SizeConverterGlobal.com** is an independent, client-side sizing utility helping shoppers convert apparel, footwear, jewelry, and accessory measurements across **12 regional standards** and **40 languages** without accounts or server tracking.',
+      '**SizeConverterGlobal.com** is an independent, client-side sizing utility helping shoppers convert apparel, footwear, jewelry, plus-size, kids, and accessory measurements across **12+ regional standards**, **48 brand fit profiles**, and **40 languages** without user accounts, paywalls, or server-side tracking profiles.',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'About', path: '/about/' },
@@ -1598,7 +1598,7 @@ export const SEO_ROUTES: SeoRouteConfig[] = [
     description:
       'How SizeConverterGlobal.com anchors US, UK, EU, JP, CN, AU, and India size charts to ISO centimeters and evaluates brand-to-brand fit offsets.',
     quickAnswer:
-      'Every conversion on **SizeConverterGlobal.com** anchors to physical **metric measurements (centimeters)**—including Mondo Point foot length, ISO 8653 ring circumference, and garment chest/waist tape specs—before mapping to regional label systems.',
+      'Every conversion on **SizeConverterGlobal.com** anchors to physical **metric measurements (centimeters and millimeters)**—including ISO/TS 19407 Mondo Point foot length, ISO 8653 ring circumference, and garment chest, bust, waist, and hip tape specifications—before mapping directly to regional label scales.',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Methodology', path: '/methodology/' },
@@ -1622,8 +1622,47 @@ export const SEO_ROUTES: SeoRouteConfig[] = [
     ],
     adjacentLinks: [
       { label: 'About Us', href: '/about/', meta: 'Platform Overview' },
+      { label: 'Editorial Policy', href: '/editorial-policy/', meta: 'Review Process' },
       { label: 'Shoe Size Converter', href: '/shoe-size-converter/', meta: 'Try the Tool' },
       { label: 'Contact', href: '/contact/', meta: 'Report a Fit Note' },
+    ],
+    trendingLinks: SHARED_TRENDING,
+  },
+  {
+    path: '/editorial-policy/',
+    pageType: 'legal',
+    isLegalPage: true,
+    h1: 'Editorial Policy, Review Process & Standards',
+    title: 'Editorial Policy & Standards – SizeConverterGlobal',
+    description:
+      'Read SizeConverterGlobal editorial review rules, ISO/EN/ASTM sizing references, independence disclosure, corrections process, and verification cadence.',
+    quickAnswer:
+      '**SizeConverterGlobal.com** maintains metric-anchored sizing tables independently of retail sponsors. Our charts reference published **ISO/TS 19407**, **ISO 8653**, **EN 13402**, and **ASTM D5585 / D6240** measurement structures, with zero fabricated reviews, no paid brand offsets, and transparent update dates.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Editorial Policy', path: '/editorial-policy/' },
+    ],
+    faqs: [
+      {
+        question: 'Do brands pay to influence fit recommendations?',
+        answer:
+          'No. SizeConverterGlobal.com accepts zero paid placements inside sizing charts or brand fit offsets. Recommendations stay independent from display advertising.',
+      },
+      {
+        question: 'Which international standards inform these charts?',
+        answer:
+          'Footwear follows ISO/TS 19407 Mondo Point conventions, rings follow ISO 8653 millimeter circumference, and garments reference EN 13402 and ASTM D5585 / D6240 structures.',
+      },
+      {
+        question: 'How can readers submit a verified size correction?',
+        answer:
+          'Email hello@sizeconverterglobal.com with the brand, style line, tag size, and direct centimeter measurement so our editorial team can check and queue an update.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Methodology', href: '/methodology/', meta: 'CM/MM Anchoring' },
+      { label: 'About Us', href: '/about/', meta: 'Ownership & Mission' },
+      { label: 'Contact', href: '/contact/', meta: 'Report a Discrepancy' },
     ],
     trendingLinks: SHARED_TRENDING,
   },
@@ -1636,7 +1675,7 @@ export const SEO_ROUTES: SeoRouteConfig[] = [
     description:
       'Read how SizeConverterGlobal.com handles browser localStorage for your Family Size Vault, cookies, Google AdSense advertising, and user privacy.',
     quickAnswer:
-      '**SizeConverterGlobal.com** does not collect personal profiles or store Family Size Vault measurements on external servers. Saved family sizes, language choices, and theme preferences stay strictly inside your browser **localStorage**.',
+      '**SizeConverterGlobal.com** does not collect personal user accounts, sell visitor data, or store Family Size Vault measurements on external servers. All saved family sizes, language banner choices, and dark/light theme preferences remain strictly inside your own browser **localStorage**.',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Privacy Policy', path: '/privacy-policy/' },
@@ -1712,7 +1751,7 @@ export const SEO_ROUTES: SeoRouteConfig[] = [
     description:
       'Reach SizeConverterGlobal.com to report brand fit updates, suggest a new regional chart, request translation fixes, or ask about store embed widgets.',
     quickAnswer:
-      'Have a brand sizing correction, language translation update, or partnership inquiry? Reach the **SizeConverterGlobal.com** editorial team directly using the contact form below or by email at **hello@sizeconverterglobal.com**.',
+      'Have a verified brand sizing correction, language translation fix, press question, or e-commerce embed inquiry? Reach the **SizeConverterGlobal.com** editorial reference team directly using the form below or by emailing **hello@sizeconverterglobal.com** with the brand name and centimeter measurement.',
     breadcrumb: [
       { name: 'Home', path: '/' },
       { name: 'Contact', path: '/contact/' },

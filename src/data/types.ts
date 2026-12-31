@@ -161,4 +161,6 @@ export interface SeoRouteConfig {
   faqs: FaqItem[];
   adjacentLinks: InternalLinkItem[];
   trendingLinks: InternalLinkItem[];
+  /** Optional ISO date string (YYYY-MM-DD) for content freshness tracking */
+  lastVerified?: string;
 }

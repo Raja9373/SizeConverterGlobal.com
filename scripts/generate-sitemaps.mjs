@@ -79,6 +79,7 @@ const BRAND_ROUTES = [
 const LEGAL_ROUTES = [
   '/about/',
   '/methodology/',
+  '/editorial-policy/',
   '/privacy-policy/',
   '/terms/',
   '/contact/',

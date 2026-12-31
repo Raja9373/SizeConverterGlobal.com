@@ -32,6 +32,7 @@ import {
   type LocaleMeta,
 } from './i18n/locales';
 import type { TranslationDict } from './i18n/types';
+import { initAnalytics, trackPageView } from './utils/analytics';
 import { applyDynamicSeo } from './utils/seo';
 
 const BrandMatcher = lazy(() =>
@@ -213,7 +214,9 @@ export default function App() {
   // Update dynamic SEO head metadata, hreflang cluster & JSON-LD schemas
   useEffect(() => {
     if (!embedMode) {
+      initAnalytics();
       applyDynamicSeo(currentRoute, locale);
+      trackPageView(buildLocalizedPath(locale, currentRoute.path), currentRoute.title);
     } else {
       const meta = getLocaleMeta(locale);
       document.documentElement.lang = meta.code;
@@ -533,6 +536,21 @@ export default function App() {
                 <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white leading-tight">
                   {currentRoute.h1}
                 </h1>
+
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  Last verified: <time dateTime={currentRoute.lastVerified ?? '2026-12-31'}>December 31, 2026</time>
+                  {' · '}
+                  <a
+                    href="/editorial-policy/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavigate('/editorial-policy/');
+                    }}
+                    className="underline decoration-slate-300 underline-offset-2 hover:text-emerald-700 dark:decoration-slate-700 dark:hover:text-emerald-400"
+                  >
+                    Editorial standards &amp; ISO/EN/ASTM references
+                  </a>
+                </p>
 
                 {/* Quick Answer Box (40-60 words directly below H1 for Featured Snippets / AI Overviews) */}
                 <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-4 py-3.5 text-sm leading-relaxed text-slate-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-slate-300">
@@ -1224,6 +1242,7 @@ export default function App() {
                     {[
                       { label: 'About Us', path: '/about/' },
                       { label: 'Methodology', path: '/methodology/' },
+                      { label: 'Editorial Policy', path: '/editorial-policy/' },
                       { label: 'Privacy Policy', path: '/privacy-policy/' },
                       { label: 'Terms of Service', path: '/terms/' },
                       { label: 'Contact', path: '/contact/' },

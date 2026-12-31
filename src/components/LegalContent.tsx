@@ -29,11 +29,72 @@ export function LegalContent({ route }: LegalContentProps) {
               Coverage at a Glance
             </h2>
             <ul className="mt-2 list-disc space-y-1.5 ps-5">
-              <li>7 product categories covering Men, Women, Kids, and Toddler sizing.</li>
-              <li>12 regional scales: US, UK, EU, CM, Inches, JP, CN, AU, IT, FR, India, and INTL.</li>
-              <li>11 global brand fit profiles with practical run-small / run-narrow guidance.</li>
-              <li>40 localized language subfolders with native RTL support and Western numerals.</li>
+              <li>12 sizing systems covering Footwear, Clothing, Plus Size, Big &amp; Tall, Kids/Baby, Maternity, Petite/Tall, Bra, Ring, Hat, Glove, and Belt.</li>
+              <li>12+ regional scales: US, UK, EU, CM, Inches, JP, CN, AU, IT, FR, India, INTL, and Torrid (00–6).</li>
+              <li>48 brand fit profiles (36 footwear &amp; apparel + 12 inclusive/plus-size) with run-small / wide-fit guidance and confidence labels.</li>
+              <li>40 localized language subfolders with native RTL support (`ar`, `ur`, `fa`, `he`) and Western numerals (0–9).</li>
             </ul>
+          </section>
+          <section>
+            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              Ownership &amp; Independence
+            </h2>
+            <p className="mt-2">
+              SizeConverterGlobal.com is an independent reference utility. We are not owned by,
+              affiliated with, or sponsored by any footwear, apparel, or jewelry brand referenced in
+              our conversion tables. Brand trademarks belong exclusively to their respective owners.
+            </p>
+          </section>
+        </>
+      )}
+
+      {route.path === '/editorial-policy/' && (
+        <>
+          <section>
+            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              Editorial Review Process &amp; Accuracy Standards
+            </h2>
+            <p className="mt-2">
+              Every sizing table and brand fit note on SizeConverterGlobal.com is maintained by the
+              SizeConverterGlobal Editorial Reference Team. Tables are cross-checked against
+              published international sizing standards and brand size-guide specifications rather
+              than chained approximations.
+            </p>
+            <ul className="mt-2.5 list-disc space-y-1.5 ps-5">
+              <li><strong>Footwear:</strong> Anchored to heel-to-toe length in centimeters (ISO/TS 19407 Mondo Point conventions).</li>
+              <li><strong>Rings:</strong> Anchored to inside circumference and diameter in millimeters (ISO 8653 ring sizing).</li>
+              <li><strong>Apparel &amp; Plus Size:</strong> Anchored to chest, bust, waist, and hip body measurements in cm/inches (referencing EN 13402 and ASTM D5585 / D6240 body-chart structures).</li>
+              <li><strong>Brand Fit Notes:</strong> Reviewed periodically to reflect seasonal last changes, rigid vs. stretch fabric differences, and width availability.</li>
+            </ul>
+          </section>
+          <section>
+            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              Content Accuracy &amp; Corrections Disclosure
+            </h2>
+            <p className="mt-2">
+              We do not publish fabricated reviews, fake star ratings, or paid brand placement
+              inside fit recommendations. Fit confidence indicators reflect grading consistency across
+              a brand&apos;s core lines, not guaranteed fit for every garment. To report a verified
+              discrepancy, email{' '}
+              <a
+                href="mailto:hello@sizeconverterglobal.com"
+                className="font-medium text-emerald-700 underline dark:text-emerald-400"
+              >
+                hello@sizeconverterglobal.com
+              </a>{' '}
+              with the brand, style line, tag size, and measured centimeters.
+            </p>
+          </section>
+          <section>
+            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              Update Cadence &amp; Advertising Separation
+            </h2>
+            <p className="mt-2">
+              Core conversion tables and policy disclosures carry a visible last-verified date
+              (currently <strong>December 31, 2026</strong>) and undergo automated structural QA on
+              every release. Display ad slots never influence conversion outputs, brand offsets, or
+              editorial recommendations.
+            </p>
           </section>
         </>
       )}

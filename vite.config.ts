@@ -39,6 +39,30 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) {
+              return 'vendor-react';
+            }
+            if (id.includes('node_modules/lucide-react')) {
+              return 'vendor-icons';
+            }
+            if (id.includes('src/data/exactSizeRoutes')) {
+              return 'data-exact-routes';
+            }
+            if (id.includes('src/data/seoRoutes')) {
+              return 'data-seo-routes';
+            }
+            if (id.includes('src/data/plusSize') || id.includes('src/data/kidsMaternityPetite')) {
+              return 'data-extended-sizing';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
