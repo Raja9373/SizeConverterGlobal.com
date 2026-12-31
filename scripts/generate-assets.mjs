@@ -197,6 +197,19 @@ pinArgs.push(
 );
 
 execFileSync('convert', ogArgs);
+execFileSync('convert', [
+  path.join(PUBLIC_DIR, 'og-image.png'),
+  '-background', '#0f172a',
+  '-flatten',
+  '-alpha', 'off',
+  '-colorspace', 'sRGB',
+  '-depth', '8',
+  '-strip',
+  '-interlace', 'none',
+  '-sampling-factor', '4:2:0',
+  '-quality', '86',
+  path.join(PUBLIC_DIR, 'og-image.jpg'),
+]);
 execFileSync('convert', pinArgs);
 
 // 3. Pinterest Vertical Kids & Baby Shoe Size Chart: 1000 x 1500

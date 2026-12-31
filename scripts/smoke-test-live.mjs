@@ -125,7 +125,35 @@ await checkRoute200('/sitemap.xml', ({ contentType, body }) => {
   }
 });
 
-// 4. Visual social assets
+// 3.5. Verify raw HTML OpenGraph tags on / and /shoe-size-converter/
+for (const ogRoute of ['/', '/shoe-size-converter/']) {
+  await checkRoute200(ogRoute, ({ body }) => {
+    const ok =
+      body.includes('property="og:image" content="https://www.sizeconverterglobal.com/og-image.jpg"') &&
+      body.includes('property="og:image:width" content="1200"') &&
+      body.includes('property="og:image:height" content="630"');
+    if (ok) {
+      pass(`${ogRoute} raw HTML includes absolute og:image.jpg + 1200x630 tags`);
+    } else {
+      fail(`${ogRoute} raw HTML missing absolute og:image.jpg / 1200x630 tags`);
+    }
+  });
+}
+
+// 4. Visual social assets (verify og-image.jpg is image/jpeg and < 250 KB)
+try {
+  const ogRes = await fetch(`${LIVE_ORIGIN}/og-image.jpg`, { redirect: 'manual' });
+  const ogType = ogRes.headers.get('content-type') || '';
+  const ogBuf = Buffer.from(await ogRes.arrayBuffer());
+  if (ogRes.status === 200 && ogType.includes('image/jpeg') && ogBuf.byteLength < 250 * 1024) {
+    pass(`/og-image.jpg -> 200 OK (${ogType}, ${(ogBuf.byteLength / 1024).toFixed(1)} KB)`);
+  } else {
+    fail(`/og-image.jpg check failed: HTTP ${ogRes.status}, type="${ogType}", size=${ogBuf.byteLength} bytes`);
+  }
+} catch (err) {
+  fail(`/og-image.jpg request failed: ${err.message}`);
+}
+
 for (const asset of [
   '/og-image.png',
   '/pin-shoe-chart.png',

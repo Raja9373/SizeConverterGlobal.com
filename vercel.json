@@ -41,6 +41,20 @@
       ]
     },
     {
+      "source": "/og-image\\.jpg",
+      "headers": [
+        { "key": "Content-Type", "value": "image/jpeg" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/(og-image|pin-.*)\\.png",
+      "headers": [
+        { "key": "Content-Type", "value": "image/png" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
       "source": "/site\\.webmanifest",
       "headers": [
         { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
@@ -53,6 +67,9 @@
     { "source": "/sitemap-:name.xml", "destination": "/sitemap-:name.xml" },
     { "source": "/robots.txt", "destination": "/robots.txt" },
     { "source": "/ads.txt", "destination": "/ads.txt" },
+    { "source": "/og-image.jpg", "destination": "/og-image.jpg" },
+    { "source": "/og-image.png", "destination": "/og-image.png" },
+    { "source": "/pin-:name.png", "destination": "/pin-:name.png" },
     { "source": "/favicon.svg", "destination": "/favicon.svg" },
     { "source": "/favicon.ico", "destination": "/favicon.ico" },
     { "source": "/favicon-16x16.png", "destination": "/favicon-16x16.png" },

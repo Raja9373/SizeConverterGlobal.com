@@ -19,11 +19,27 @@ if (fs.existsSync(adsPath)) {
   );
 }
 
-check(fs.existsSync(path.join(root, 'public', 'robots.txt')), 'Missing public/robots.txt');
+const robotsPath = path.join(root, 'public', 'robots.txt');
+check(fs.existsSync(robotsPath), 'Missing public/robots.txt');
+if (fs.existsSync(robotsPath)) {
+  const robotsTxt = fs.readFileSync(robotsPath, 'utf8').toLowerCase();
+  for (const bot of ['facebookexternalhit', 'whatsapp', 'twitterbot', 'linkedinbot']) {
+    check(
+      !new RegExp(`user-agent:\\s*${bot}[\\s\\S]*?disallow:\\s*/\\s*$`, 'm').test(robotsTxt),
+      `robots.txt appears to block social crawler: ${bot}`
+    );
+  }
+}
 check(
   fs.existsSync(path.join(root, 'public', 'sizeconverterglobal-indexnow-v1.txt')),
   'Missing public/sizeconverterglobal-indexnow-v1.txt'
 );
+const ogJpgPath = path.join(root, 'public', 'og-image.jpg');
+check(fs.existsSync(ogJpgPath), 'Missing public/og-image.jpg');
+if (fs.existsSync(ogJpgPath)) {
+  const ogJpgBytes = fs.statSync(ogJpgPath).size;
+  check(ogJpgBytes > 5000 && ogJpgBytes < 250 * 1024, `public/og-image.jpg size ${ogJpgBytes} bytes outside 5 KB - 250 KB`);
+}
 check(fs.existsSync(path.join(root, 'public', 'og-image.png')), 'Missing public/og-image.png');
 check(
   fs.existsSync(path.join(root, 'public', 'pin-shoe-chart.png')),
@@ -75,10 +91,16 @@ check(
   html.includes('href="https://www.sizeconverterglobal.com/"'),
   'index.html missing www canonical link'
 );
-check(
-  html.includes('content="https://www.sizeconverterglobal.com/og-image.png"'),
-  'index.html missing og:image / twitter:image pointing to /og-image.png'
-);
+for (const ogTag of [
+  'property="og:image" content="https://www.sizeconverterglobal.com/og-image.jpg"',
+  'property="og:image:secure_url" content="https://www.sizeconverterglobal.com/og-image.jpg"',
+  'property="og:image:type" content="image/jpeg"',
+  'property="og:image:width" content="1200"',
+  'property="og:image:height" content="630"',
+  'name="twitter:image" content="https://www.sizeconverterglobal.com/og-image.jpg"',
+]) {
+  check(html.includes(ogTag), `index.html missing OG tag: ${ogTag}`);
+}
 for (const tag of [
   'href="/favicon.svg"',
   'href="/favicon.ico"',
@@ -141,6 +163,22 @@ if (fs.existsSync(distIndex)) {
   const dHtml = fs.readFileSync(distIndex, 'utf8');
   const hreflangCount = (dHtml.match(/rel="alternate"\s+hreflang="/g) || []).length;
   check(hreflangCount === 41, `dist/index.html expected 41 hreflang entries, found ${hreflangCount}`);
+  check(
+    dHtml.includes('property="og:image" content="https://www.sizeconverterglobal.com/og-image.jpg"') &&
+      dHtml.includes('property="og:image:width" content="1200"') &&
+      dHtml.includes('property="og:image:height" content="630"'),
+    'dist/index.html missing absolute og:image / width / height tags'
+  );
+}
+const distSampleShoe = path.join(root, 'dist', 'shoe-size-converter', 'index.html');
+if (fs.existsSync(distSampleShoe)) {
+  const sHtml = fs.readFileSync(distSampleShoe, 'utf8');
+  check(
+    sHtml.includes('property="og:image" content="https://www.sizeconverterglobal.com/og-image.jpg"') &&
+      sHtml.includes('property="og:image:width" content="1200"') &&
+      sHtml.includes('property="og:image:height" content="630"'),
+    'dist/shoe-size-converter/index.html missing absolute og:image / width / height tags'
+  );
 }
 const distAr = path.join(root, 'dist', 'ar', 'index.html');
 check(fs.existsSync(distAr), 'Missing dist/ar/index.html');

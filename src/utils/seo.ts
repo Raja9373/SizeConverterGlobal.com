@@ -37,6 +37,10 @@ export function applyDynamicSeo(route: SeoRouteConfig, locale: string) {
   // Title & meta description
   document.title = route.title;
   upsertMeta('meta[name="description"]', { name: 'description', content: route.description });
+  upsertMeta('meta[property="og:site_name"]', {
+    property: 'og:site_name',
+    content: 'SizeConverterGlobal',
+  });
   upsertMeta('meta[property="og:title"]', { property: 'og:title', content: route.title });
   upsertMeta('meta[property="og:description"]', {
     property: 'og:description',
@@ -45,7 +49,27 @@ export function applyDynamicSeo(route: SeoRouteConfig, locale: string) {
   upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
   upsertMeta('meta[property="og:image"]', {
     property: 'og:image',
-    content: `${SITE_ORIGIN}/og-image.png`,
+    content: `${SITE_ORIGIN}/og-image.jpg`,
+  });
+  upsertMeta('meta[property="og:image:secure_url"]', {
+    property: 'og:image:secure_url',
+    content: `${SITE_ORIGIN}/og-image.jpg`,
+  });
+  upsertMeta('meta[property="og:image:type"]', {
+    property: 'og:image:type',
+    content: 'image/jpeg',
+  });
+  upsertMeta('meta[property="og:image:width"]', {
+    property: 'og:image:width',
+    content: '1200',
+  });
+  upsertMeta('meta[property="og:image:height"]', {
+    property: 'og:image:height',
+    content: '630',
+  });
+  upsertMeta('meta[property="og:image:alt"]', {
+    property: 'og:image:alt',
+    content: 'SizeConverterGlobal — Global Shoe, Clothing, Bra, Ring & Plus Size Converter',
   });
   upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: route.title });
   upsertMeta('meta[name="twitter:description"]', {
@@ -54,7 +78,7 @@ export function applyDynamicSeo(route: SeoRouteConfig, locale: string) {
   });
   upsertMeta('meta[name="twitter:image"]', {
     name: 'twitter:image',
-    content: `${SITE_ORIGIN}/og-image.png`,
+    content: `${SITE_ORIGIN}/og-image.jpg`,
   });
 
   // Self-referencing canonical pointing to www domain
