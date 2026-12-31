@@ -10,7 +10,7 @@
         }
       ],
       "destination": "https://www.sizeconverterglobal.com/:path*",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "headers": [

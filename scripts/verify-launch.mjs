@@ -188,12 +188,19 @@ if (fs.existsSync(distIndex)) {
   for (const tag of REQUIRED_OG_TAGS) {
     check(dHtml.includes(tag), `dist/index.html missing OG/Twitter tag: ${tag}`);
   }
+  const ogPos = dHtml.indexOf('property="og:image"');
+  check(ogPos > 0 && ogPos < 2048, `dist/index.html og:image offset ${ogPos} must be < 2048 bytes`);
 }
 if (fs.existsSync(distSampleShoe)) {
   const sHtml = fs.readFileSync(distSampleShoe, 'utf8');
   for (const tag of REQUIRED_OG_TAGS) {
     check(sHtml.includes(tag), `dist/shoe-size-converter/index.html missing OG/Twitter tag: ${tag}`);
   }
+  const ogPos = sHtml.indexOf('property="og:image"');
+  check(
+    ogPos > 0 && ogPos < 2048,
+    `dist/shoe-size-converter/index.html og:image offset ${ogPos} must be < 2048 bytes`
+  );
   check(
     sHtml.includes('property="og:url" content="https://www.sizeconverterglobal.com/shoe-size-converter/"'),
     'dist/shoe-size-converter/index.html missing exact route og:url'

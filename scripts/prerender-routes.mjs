@@ -244,7 +244,10 @@ function writeHtml(outRelPath, opts) {
   const hreflangBlock = buildHreflangBlock(opts.baseRoute);
 
   let html = template;
-  html = html.replace(/<html\s+lang="[^"]*"\s+dir="[^"]*"\s*>/i, `<html lang="${opts.lang}" dir="${dir}">`);
+  html = html.replace(
+    /<html\s+lang="[^"]*"\s+dir="[^"]*"(?:\s+prefix="[^"]*")?\s*>/i,
+    `<html lang="${opts.lang}" dir="${dir}" prefix="og: https://ogp.me/ns#">`
+  );
   if (opts.route?.title) {
     html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(opts.route.title)}</title>`);
     html = html.replace(
