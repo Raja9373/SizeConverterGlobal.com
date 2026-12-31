@@ -1,5 +1,7 @@
+import { EXACT_SIZE_ROUTES, TRENDING_EXACT_SIZE_LINKS } from './exactSizeRoutes';
 import type { SeoRouteConfig } from './types';
 
+export { EXACT_SIZE_ROUTES, TRENDING_EXACT_SIZE_LINKS };
 export const SITE_ORIGIN = 'https://www.sizeconverterglobal.com';
 
 export const TRENDING_GLOBAL_CONVERSIONS = [
@@ -1741,10 +1743,12 @@ export const SEO_ROUTES: SeoRouteConfig[] = [
   },
 ];
 
+export const ALL_SEO_ROUTES: SeoRouteConfig[] = [...SEO_ROUTES, ...EXACT_SIZE_ROUTES];
+
 export function findRouteConfig(normalizedPath: string): SeoRouteConfig {
   const clean = normalizedPath.endsWith('/') ? normalizedPath : `${normalizedPath}/`;
   return (
-    SEO_ROUTES.find((r) => r.path === clean) ??
+    ALL_SEO_ROUTES.find((r) => r.path === clean) ??
     SEO_ROUTES[0]
   );
 }

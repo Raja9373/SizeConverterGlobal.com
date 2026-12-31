@@ -65,6 +65,8 @@ for (const route of [
   '/plus-size-converter/torrid-size-chart/',
   '/kids-size-converter/kids-shoe-size-chart/',
   '/printable-sizers/ring-sizer/',
+  '/shoe-size-converter/men-us-10-to-eu/',
+  '/bra-size-converter/34c-sister-size/',
 ]) {
   await checkRoute200(route, ({ contentType, body }) => {
     if (!contentType.includes('text/html')) {
@@ -124,12 +126,38 @@ await checkRoute200('/sitemap.xml', ({ contentType, body }) => {
 });
 
 // 4. Visual social assets
-for (const asset of ['/og-image.png', '/pin-shoe-chart.png', '/pin-kids-shoe-chart.png']) {
+for (const asset of [
+  '/og-image.png',
+  '/pin-shoe-chart.png',
+  '/pin-kids-shoe-chart.png',
+  '/pin-plus-size-chart.png',
+  '/pin-ring-sizer.png',
+]) {
   await checkRoute200(asset, ({ contentType }) => {
     if (contentType.includes('image/png')) {
       pass(`${asset} served with image/png`);
     } else {
       fail(`${asset} wrong Content-Type: ${contentType}`);
+    }
+  });
+}
+
+// 4.5. Favicons, Apple Touch Icon & Web App Manifest
+for (const { asset, expectedType } of [
+  { asset: '/favicon.svg', expectedType: 'svg' },
+  { asset: '/favicon.ico', expectedType: 'icon' },
+  { asset: '/apple-touch-icon.png', expectedType: 'image/png' },
+  { asset: '/site.webmanifest', expectedType: 'json' },
+]) {
+  await checkRoute200(asset, ({ contentType, body }) => {
+    if (body.trimStart().toLowerCase().startsWith('<!doctype html')) {
+      fail(`${asset} was caught by SPA fallback rewrite`);
+      return;
+    }
+    if (contentType.toLowerCase().includes(expectedType) || (asset === '/site.webmanifest' && contentType.includes('manifest'))) {
+      pass(`${asset} served cleanly (${contentType})`);
+    } else {
+      warn(`${asset} unexpected Content-Type: ${contentType}`);
     }
   });
 }

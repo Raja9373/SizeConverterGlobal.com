@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SizeConverterGlobal">
+  <style>
+    .bg { fill: #0f172a; }
+    .rim { stroke: #059669; stroke-opacity: 0; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #111827; }
+      .rim { stroke: #34d399; stroke-opacity: 0.45; }
+    }
+  </style>
+  <rect class="bg rim" x="2" y="2" width="60" height="60" rx="14" stroke-width="2" />
+  <!-- Top emerald/indigo dual-scale accent bar -->
+  <path d="M16 14h16v6H16z" fill="#10b981" />
+  <path d="M32 14h16v6H32z" fill="#6366f1" />
+  <!-- Stylized crisp geometric ruler body -->
+  <rect x="10" y="24" width="44" height="22" rx="4" fill="#ffffff" />
+  <!-- Precision ruler tick marks (legible even at 16x16) -->
+  <rect x="18" y="24" width="4" height="10" fill="#0f172a" />
+  <rect x="26" y="24" width="4" height="15" fill="#059669" />
+  <rect x="34" y="24" width="4" height="10" fill="#0f172a" />
+  <rect x="42" y="24" width="4" height="15" fill="#4f46e5" />
+  <!-- Subtle bottom scale line -->
+  <rect x="16" y="50" width="32" height="3" rx="1.5" fill="#34d399" />
+</svg>

@@ -1,20 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronRight, Download } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, ChevronRight, Compass, Download } from 'lucide-react';
 import { AdSlot } from './components/AdSlot';
-import { BrandMatcher } from './components/BrandMatcher';
 import { ComparisonTable } from './components/ComparisonTable';
-import { FamilyVault } from './components/FamilyVault';
 import { Footer } from './components/Footer';
 import { GeoBanner } from './components/GeoBanner';
 import { Header } from './components/Header';
 import { LegalContent } from './components/LegalContent';
-import { PrintableSizers } from './components/PrintableSizers';
 import { UniversalConverter } from './components/UniversalConverter';
-import { VisualRuler } from './components/VisualRuler';
 import { getDataset, getSubCategory } from './data';
 import { INSEAM_TIERS, MATERNITY_TRIMESTER_GUIDE } from './data/kidsMaternityPetite';
 import {
   findRouteConfig,
+  TRENDING_EXACT_SIZE_LINKS,
   TRENDING_GLOBAL_CONVERSIONS,
   TRENDING_KIDS_PRINTABLE_LINKS,
   TRENDING_PLUS_SIZE_CONVERSIONS,
@@ -36,6 +33,31 @@ import {
 } from './i18n/locales';
 import type { TranslationDict } from './i18n/types';
 import { applyDynamicSeo } from './utils/seo';
+
+const BrandMatcher = lazy(() =>
+  import('./components/BrandMatcher').then((m) => ({ default: m.BrandMatcher }))
+);
+const FamilyVault = lazy(() =>
+  import('./components/FamilyVault').then((m) => ({ default: m.FamilyVault }))
+);
+const FindMyFitHelper = lazy(() =>
+  import('./components/FindMyFitHelper').then((m) => ({ default: m.FindMyFitHelper }))
+);
+const PrintableSizers = lazy(() =>
+  import('./components/PrintableSizers').then((m) => ({ default: m.PrintableSizers }))
+);
+const VisualRuler = lazy(() =>
+  import('./components/VisualRuler').then((m) => ({ default: m.VisualRuler }))
+);
+
+function SectionSkeleton({ heightClass = 'h-48' }: { heightClass?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`${heightClass} w-full animate-pulse rounded-2xl border border-slate-200 bg-slate-100/80 dark:border-slate-800 dark:bg-slate-900/60`}
+    />
+  );
+}
 
 const VAULT_STORAGE_KEY = 'scg_family_vault_v1';
 const GEO_DISMISS_KEY = 'scg_geo_banner_dismissed';
@@ -167,6 +189,7 @@ export default function App() {
   );
 
   const [geoSuggestion, setGeoSuggestion] = useState<LocaleMeta | null>(null);
+  const [fitModalOpen, setFitModalOpen] = useState<boolean>(false);
 
   const currentRoute = useMemo(() => findRouteConfig(routePath), [routePath]);
   const activeSub = useMemo(
@@ -518,13 +541,46 @@ export default function App() {
                   </span>
                   {renderBoldProse(currentRoute.quickAnswer)}
                 </div>
+
+                {!currentRoute.isLegalPage && (
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setFitModalOpen(true)}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 text-xs font-semibold text-emerald-800 hover:border-emerald-400 hover:bg-emerald-50 dark:border-emerald-900/70 dark:bg-slate-900 dark:text-emerald-300 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer"
+                    >
+                      <Compass className="h-3.5 w-3.5" />
+                      Find My Fit (3-Step Helper)
+                    </button>
+                    {currentRoute.adjacentLinks
+                      .filter((l) => /previous|next|same|smaller|larger/i.test(l.meta))
+                      .slice(0, 2)
+                      .map((l) => (
+                        <a
+                          key={l.href}
+                          href={l.href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNavigate(l.href);
+                          }}
+                          className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-emerald-500 transition-colors"
+                        >
+                          {/previous|smaller/i.test(l.meta) ? '← ' : ''}
+                          {l.label}
+                          {/next|larger/i.test(l.meta) ? ' →' : ''}
+                        </a>
+                      ))}
+                  </div>
+                )}
               </div>
 
               {currentRoute.isLegalPage ? (
                 <LegalContent route={currentRoute} />
               ) : currentRoute.pageType === 'sizer' ? (
                 <>
-                  <PrintableSizers defaultTab={currentRoute.defaultSizerTab ?? 'ring'} />
+                  <Suspense fallback={<SectionSkeleton heightClass="h-[460px]" />}>
+                    <PrintableSizers defaultTab={currentRoute.defaultSizerTab ?? 'ring'} />
+                  </Suspense>
                   <AdSlot slotId="1002003001" format="horizontal" hidden={hideAds} />
                 </>
               ) : (
@@ -555,31 +611,57 @@ export default function App() {
 
                   {/* 2. CM / Inch Live Visual Ruler Slider */}
                   <div className="no-print">
-                    <VisualRuler
-                      subCategory={activeSub}
-                      selectedIndex={selectedIndex}
-                      dict={dict}
-                      onSelectIndex={setSelectedIndex}
-                    />
+                    <Suspense fallback={<SectionSkeleton heightClass="h-44" />}>
+                      <VisualRuler
+                        subCategory={activeSub}
+                        selectedIndex={selectedIndex}
+                        dict={dict}
+                        onSelectIndex={setSelectedIndex}
+                      />
+                    </Suspense>
                   </div>
 
                   {/* 3. Interactive Brand-to-Brand Fit Matcher */}
                   <div className="no-print">
-                    <BrandMatcher
-                      category={category}
-                      subCategoryId={subCategoryId}
-                      selectedIndex={selectedIndex}
-                      sourceBrandId={sourceBrandId}
-                      targetBrandId={targetBrandId}
-                      dict={dict}
-                      onChangeBrandCategory={(nextCat) => {
-                        handleChangeCategory(nextCat);
-                      }}
-                      onChangeSourceBrand={setSourceBrandId}
-                      onChangeTargetBrand={setTargetBrandId}
-                      onSelectIndex={setSelectedIndex}
-                    />
+                    <Suspense fallback={<SectionSkeleton heightClass="h-64" />}>
+                      <BrandMatcher
+                        category={category}
+                        subCategoryId={subCategoryId}
+                        selectedIndex={selectedIndex}
+                        sourceBrandId={sourceBrandId}
+                        targetBrandId={targetBrandId}
+                        dict={dict}
+                        onChangeBrandCategory={(nextCat) => {
+                          handleChangeCategory(nextCat);
+                        }}
+                        onChangeSourceBrand={setSourceBrandId}
+                        onChangeTargetBrand={setTargetBrandId}
+                        onSelectIndex={setSelectedIndex}
+                      />
+                    </Suspense>
                   </div>
+
+                  {/* 3.5. Interactive 3-Step Find My Fit Quick Helper on hub/home routes */}
+                  {(currentRoute.pageType === 'hub' || routePath === '/shoe-size-converter/' || routePath === '/clothing-size-converter/' || routePath === '/plus-size-converter/' || routePath === '/bra-size-converter/') && (
+                    <div className="no-print">
+                      <Suspense fallback={<SectionSkeleton heightClass="h-72" />}>
+                        <FindMyFitHelper
+                          defaultCategory={
+                            category === 'bra'
+                              ? 'bra'
+                              : category === 'plus-size' || category === 'big-tall'
+                              ? 'plus-size'
+                              : category === 'clothing'
+                              ? 'clothing'
+                              : subCategoryId === 'women'
+                              ? 'shoes-women'
+                              : 'shoes-men'
+                          }
+                          onSaveToVault={handleAddVaultEntry}
+                        />
+                      </Suspense>
+                    </div>
+                  )}
 
                   {/* 4. Responsive Comparison Table with Sticky First Column */}
                   <div className="no-print">
@@ -646,17 +728,19 @@ export default function App() {
                   <AdSlot slotId="1002003002" format="rectangle" hidden={hideAds} />
 
                   {/* 5. Family Size Vault (Print + PNG Export) */}
-                  <FamilyVault
-                    entries={vaultEntries}
-                    currentCategory={category}
-                    currentSubCategory={activeSub.label}
-                    currentRegion={fromRegion}
-                    currentSizeVal={activeRow.values[fromRegion] ?? String(activeRow.measureCm)}
-                    currentCmVal={String(activeRow.measureCm)}
-                    dict={dict}
-                    onAddEntry={handleAddVaultEntry}
-                    onDeleteEntry={handleDeleteVaultEntry}
-                  />
+                  <Suspense fallback={<SectionSkeleton heightClass="h-56" />}>
+                    <FamilyVault
+                      entries={vaultEntries}
+                      currentCategory={category}
+                      currentSubCategory={activeSub.label}
+                      currentRegion={fromRegion}
+                      currentSizeVal={activeRow.values[fromRegion] ?? String(activeRow.measureCm)}
+                      currentCmVal={String(activeRow.measureCm)}
+                      dict={dict}
+                      onAddEntry={handleAddVaultEntry}
+                      onDeleteEntry={handleDeleteVaultEntry}
+                    />
+                  </Suspense>
                 </>
               )}
 
@@ -708,6 +792,24 @@ export default function App() {
                       >
                         <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                         Save Pinterest Kids Shoe Chart (PNG)
+                      </a>
+                    ) : category === 'plus-size' || category === 'big-tall' ? (
+                      <a
+                        href="/pin-plus-size-chart.png"
+                        download="sizeconverterglobal-plus-size-chart.png"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 self-start"
+                      >
+                        <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        Save Pinterest Plus Size Chart (PNG)
+                      </a>
+                    ) : category === 'ring' ? (
+                      <a
+                        href="/pin-ring-sizer.png"
+                        download="sizeconverterglobal-ring-sizer-chart.png"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 self-start"
+                      >
+                        <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        Save Pinterest Ring Chart (PNG)
                       </a>
                     ) : category === 'shoes' ? (
                       <a
@@ -897,6 +999,77 @@ export default function App() {
                       ))}
                     </div>
                   </div>
+                  <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                      <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                        Popular Exact-Size, Sister-Size &amp; Ring Conversions
+                      </h3>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        Direct featured-snippet pages with adjacent size links
+                      </span>
+                    </div>
+                    <div className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
+                      {TRENDING_EXACT_SIZE_LINKS.map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNavigate(item.href);
+                          }}
+                          className="group flex flex-col border-b border-slate-100 py-2.5 last:border-0 lg:last:border-b dark:border-slate-800/70"
+                        >
+                          <span className="text-sm font-medium text-slate-900 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-400 transition-colors">
+                            {item.label}
+                          </span>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                            {item.meta}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Printable / Pinterest Reference Chart Pack (Explicit width/height to prevent CLS) */}
+                  <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                      <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                        Save &amp; Pin Reference Chart Pack (1000×1500 PNG)
+                      </h3>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        High-contrast printable quick guides for Pinterest &amp; offline use
+                      </span>
+                    </div>
+                    <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                      {[
+                        { src: '/pin-shoe-chart.png', alt: 'International Shoe Size Chart US UK EU CM', label: 'Shoe Size Chart' },
+                        { src: '/pin-kids-shoe-chart.png', alt: 'Kids and Baby Shoe Size Chart 0C to 7Y', label: 'Kids Shoe Chart' },
+                        { src: '/pin-plus-size-chart.png', alt: 'Plus Size and Big and Tall Conversion Chart', label: 'Plus Size Chart' },
+                        { src: '/pin-ring-sizer.png', alt: 'International Ring Size Chart US UK EU India MM', label: 'Ring Size Chart' },
+                      ].map((pin) => (
+                        <a
+                          key={pin.src}
+                          href={pin.src}
+                          download
+                          className="group block overflow-hidden rounded-xl border border-slate-200 bg-slate-50 transition-colors hover:border-emerald-400 dark:border-slate-800 dark:bg-slate-950"
+                        >
+                          <img
+                            src={pin.src}
+                            alt={pin.alt}
+                            width={1000}
+                            height={1500}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-auto w-full aspect-[2/3] object-cover"
+                          />
+                          <div className="flex items-center justify-between px-2.5 py-2 text-[11px] font-semibold text-slate-700 group-hover:text-emerald-700 dark:text-slate-300 dark:group-hover:text-emerald-400">
+                            <span className="truncate">{pin.label}</span>
+                            <Download className="h-3 w-3 shrink-0" />
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 </section>
               )}
 
@@ -1080,6 +1253,27 @@ export default function App() {
       </main>
 
       {!embedMode && <Footer onNavigate={handleNavigate} />}
+
+      {fitModalOpen && (
+        <Suspense fallback={null}>
+          <FindMyFitHelper
+            variant="modal"
+            defaultCategory={
+              category === 'bra'
+                ? 'bra'
+                : category === 'plus-size' || category === 'big-tall'
+                ? 'plus-size'
+                : category === 'clothing'
+                ? 'clothing'
+                : subCategoryId === 'women'
+                ? 'shoes-women'
+                : 'shoes-men'
+            }
+            onSaveToVault={handleAddVaultEntry}
+            onClose={() => setFitModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

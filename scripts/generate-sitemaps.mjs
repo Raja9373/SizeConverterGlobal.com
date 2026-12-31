@@ -34,6 +34,36 @@ const CONVERTER_ROUTES = [
   '/belt-size-converter/',
 ];
 
+const EXACT_SIZE_ROUTES = [
+  '/shoe-size-converter/men-us-8-to-eu/',
+  '/shoe-size-converter/men-us-9-to-eu/',
+  '/shoe-size-converter/men-us-10-to-eu/',
+  '/shoe-size-converter/men-us-10-to-uk/',
+  '/shoe-size-converter/men-us-11-to-eu/',
+  '/shoe-size-converter/men-us-12-to-eu/',
+  '/shoe-size-converter/women-us-6-to-eu/',
+  '/shoe-size-converter/women-us-7-to-eu/',
+  '/shoe-size-converter/women-us-8-to-eu/',
+  '/shoe-size-converter/women-us-9-to-eu/',
+  '/shoe-size-converter/eu-40-to-us/',
+  '/shoe-size-converter/eu-41-to-us/',
+  '/shoe-size-converter/eu-42-to-us/',
+  '/shoe-size-converter/eu-43-to-us/',
+  '/shoe-size-converter/eu-44-to-us/',
+  '/bra-size-converter/32c-sister-size/',
+  '/bra-size-converter/34b-sister-size/',
+  '/bra-size-converter/34c-sister-size/',
+  '/bra-size-converter/34d-sister-size/',
+  '/bra-size-converter/36c-sister-size/',
+  '/bra-size-converter/36d-sister-size/',
+  '/bra-size-converter/38dd-sister-size/',
+  '/ring-size-converter/us-6-to-mm/',
+  '/ring-size-converter/us-7-to-mm/',
+  '/ring-size-converter/us-8-to-mm/',
+  '/ring-size-converter/us-9-to-mm/',
+  '/ring-size-converter/us-7-to-india/',
+];
+
 const BRAND_ROUTES = [
   '/brand-size/nike-to-adidas/',
   '/brand-size/nike-to-new-balance/',
@@ -101,13 +131,17 @@ const files = [
     content: buildUrlSet([...CONVERTER_ROUTES, ...BRAND_ROUTES], ['en'], '1.0'),
   },
   {
+    name: 'sitemap-exact-sizes-en.xml',
+    content: buildUrlSet(EXACT_SIZE_ROUTES, ['en'], '0.9'),
+  },
+  {
     name: 'sitemap-legal-en.xml',
     content: buildUrlSet(LEGAL_ROUTES, ['en'], '0.5'),
   },
   {
     name: 'sitemap-locales-tier1.xml',
     content: buildUrlSet(
-      CONVERTER_ROUTES,
+      [...CONVERTER_ROUTES, ...EXACT_SIZE_ROUTES],
       ['hi', 'es', 'fr', 'de', 'ar', 'pt', 'ru', 'ja', 'ko', 'zh', 'it', 'nl', 'pl', 'tr'],
       '0.8'
     ),
@@ -115,7 +149,7 @@ const files = [
   {
     name: 'sitemap-locales-tier2.xml',
     content: buildUrlSet(
-      CONVERTER_ROUTES,
+      [...CONVERTER_ROUTES, ...EXACT_SIZE_ROUTES],
       [
         'vi', 'th', 'id', 'ms', 'bn', 'ur', 'fa', 'he', 'sv', 'da', 'no', 'fi', 'cs',
         'ro', 'hu', 'el', 'uk', 'bg', 'hr', 'sk', 'sl', 'sr', 'et', 'lv', 'lt',

@@ -99,30 +99,36 @@ for (const code of ALL_LOCALES) {
   count++;
 }
 
-// 3. Parse English SEO routes from src/data/seoRoutes.ts and pre-render static entry HTML for each
-const seoSource = fs.readFileSync(path.resolve(process.cwd(), 'src/data/seoRoutes.ts'), 'utf8');
+// 3. Parse English SEO routes from src/data/seoRoutes.ts and src/data/exactSizeRoutes.ts
+const seoSources = [
+  fs.readFileSync(path.resolve(process.cwd(), 'src/data/seoRoutes.ts'), 'utf8'),
+  fs.readFileSync(path.resolve(process.cwd(), 'src/data/exactSizeRoutes.ts'), 'utf8'),
+];
 const routeBlockRegex = /^    path:\s*'([^']+)'[\s\S]*?^    title:\s*(['"])((?:\\.|(?!\2).)*)\2[\s\S]*?^    description:\s*\n?\s*(['"])((?:\\.|(?!\4).)*)\4/gm;
-let match;
 let routeCount = 0;
-while ((match = routeBlockRegex.exec(seoSource)) !== null) {
-  const routePath = match[1];
-  const title = match[3].replace(/\\(['"])/g, '$1');
-  const description = match[5].replace(/\\(['"])/g, '$1');
-  routeCount++;
-  if (routePath === '/') continue;
-  const relOut = `${routePath.replace(/^\/+/, '').replace(/\/+$/, '')}/index.html`;
-  writeHtml(relOut, {
-    lang: 'en',
-    canonicalPath: routePath,
-    baseRoute: routePath,
-    title,
-    description,
-  });
-  count++;
+for (const seoSource of seoSources) {
+  routeBlockRegex.lastIndex = 0;
+  let match;
+  while ((match = routeBlockRegex.exec(seoSource)) !== null) {
+    const routePath = match[1];
+    const title = match[3].replace(/\\(['"])/g, '$1');
+    const description = match[5].replace(/\\(['"])/g, '$1');
+    routeCount++;
+    if (routePath === '/') continue;
+    const relOut = `${routePath.replace(/^\/+/, '').replace(/\/+$/, '')}/index.html`;
+    writeHtml(relOut, {
+      lang: 'en',
+      canonicalPath: routePath,
+      baseRoute: routePath,
+      title,
+      description,
+    });
+    count++;
+  }
 }
 
-if (routeCount < 20) {
-  console.error(`Expected at least 20 SEO routes to prerender, found ${routeCount}.`);
+if (routeCount < 60) {
+  console.error(`Expected at least 60 SEO routes to prerender, found ${routeCount}.`);
   process.exit(1);
 }
 

@@ -1,4 +1,5 @@
 import {
+  TRENDING_EXACT_SIZE_LINKS,
   TRENDING_GLOBAL_CONVERSIONS,
   TRENDING_KIDS_PRINTABLE_LINKS,
   TRENDING_PLUS_SIZE_CONVERSIONS,
@@ -74,6 +75,25 @@ export function Footer({ onNavigate }: FooterProps) {
           </h3>
           <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
             {TRENDING_KIDS_PRINTABLE_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.href);
+                }}
+                className="text-xs text-slate-600 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors truncate"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+
+          <h3 className="font-display mt-7 text-sm font-bold text-slate-900 dark:text-white">
+            Popular Exact-Size &amp; Sister-Size Lookups
+          </h3>
+          <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
+            {TRENDING_EXACT_SIZE_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}

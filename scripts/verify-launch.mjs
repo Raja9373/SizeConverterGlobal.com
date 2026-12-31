@@ -33,6 +33,36 @@ check(
   fs.existsSync(path.join(root, 'public', 'pin-kids-shoe-chart.png')),
   'Missing public/pin-kids-shoe-chart.png'
 );
+check(
+  fs.existsSync(path.join(root, 'public', 'pin-plus-size-chart.png')),
+  'Missing public/pin-plus-size-chart.png'
+);
+check(
+  fs.existsSync(path.join(root, 'public', 'pin-ring-sizer.png')),
+  'Missing public/pin-ring-sizer.png'
+);
+for (const iconFile of [
+  'favicon.svg',
+  'favicon.ico',
+  'favicon-16x16.png',
+  'favicon-32x32.png',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png',
+  'site.webmanifest',
+]) {
+  check(fs.existsSync(path.join(root, 'public', iconFile)), `Missing public/${iconFile}`);
+}
+const manifestPath = path.join(root, 'public', 'site.webmanifest');
+if (fs.existsSync(manifestPath)) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    check(Boolean(manifest.name && manifest.short_name), 'site.webmanifest missing name/short_name');
+    check(Array.isArray(manifest.icons) && manifest.icons.length >= 2, 'site.webmanifest missing icons');
+  } catch (e) {
+    errors.push(`Invalid site.webmanifest JSON: ${e.message}`);
+  }
+}
 
 // 2. Validate sitemap index & split files
 const sitemapPath = path.join(root, 'public', 'sitemap.xml');
@@ -49,6 +79,17 @@ check(
   html.includes('content="https://www.sizeconverterglobal.com/og-image.png"'),
   'index.html missing og:image / twitter:image pointing to /og-image.png'
 );
+for (const tag of [
+  'href="/favicon.svg"',
+  'href="/favicon.ico"',
+  'href="/favicon-32x32.png"',
+  'href="/favicon-16x16.png"',
+  'href="/apple-touch-icon.png"',
+  'href="/site.webmanifest"',
+  'name="theme-color" content="#0f172a"',
+]) {
+  check(html.includes(tag), `index.html missing head tag snippet: ${tag}`);
+}
 const titleMatch = html.match(/<title>([^<]+)<\/title>/);
 check(Boolean(titleMatch), 'index.html missing <title>');
 if (titleMatch) {
@@ -75,10 +116,13 @@ if (jsonLdMatch) {
   }
 }
 
-// 4. Validate SEO route title/description/quickAnswer counts in src/data/seoRoutes.ts
-const seoSource = fs.readFileSync(path.join(root, 'src', 'data', 'seoRoutes.ts'), 'utf8');
-const titles = [...seoSource.matchAll(/title:\s*(['"])(.*?)\1/g)].map((m) => m[2]);
-const descs = [...seoSource.matchAll(/description:\s*\n?\s*(['"])(.*?)\1/g)].map((m) => m[2]);
+// 4. Validate SEO route title/description/quickAnswer counts across seoRoutes.ts + exactSizeRoutes.ts
+const seoSource =
+  fs.readFileSync(path.join(root, 'src', 'data', 'seoRoutes.ts'), 'utf8') +
+  '\n' +
+  fs.readFileSync(path.join(root, 'src', 'data', 'exactSizeRoutes.ts'), 'utf8');
+const titles = [...seoSource.matchAll(/^    title:\s*(['"])((?:\\.|(?!\1).)*)\1/gm)].map((m) => m[2]);
+const descs = [...seoSource.matchAll(/^    description:\s*\n?\s*(['"])((?:\\.|(?!\1).)*)\1/gm)].map((m) => m[2]);
 for (const t of titles) {
   if (t.length < 48 || t.length > 64) {
     console.warn(`WARN title length (${t.length}): ${t}`);
@@ -112,6 +156,9 @@ for (const sampleRoute of [
   'plus-size-converter/torrid-size-chart',
   'kids-size-converter/kids-shoe-size-chart',
   'printable-sizers/ring-sizer',
+  'shoe-size-converter/men-us-10-to-eu',
+  'bra-size-converter/34c-sister-size',
+  'ring-size-converter/us-7-to-mm',
 ]) {
   const p = path.join(root, 'dist', sampleRoute, 'index.html');
   check(fs.existsSync(p), `Missing prerendered dist/${sampleRoute}/index.html`);
