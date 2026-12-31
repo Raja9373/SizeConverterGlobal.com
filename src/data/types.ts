@@ -1,6 +1,8 @@
 export type SizeCategory =
   | 'shoes'
   | 'clothing'
+  | 'plus-size'
+  | 'big-tall'
   | 'bra'
   | 'ring'
   | 'hat'
@@ -19,7 +21,8 @@ export type RegionKey =
   | 'it'
   | 'fr'
   | 'india'
-  | 'intl';
+  | 'intl'
+  | 'torrid';
 
 export interface RegionMeta {
   key: RegionKey;
@@ -41,6 +44,7 @@ export const REGIONS: Record<RegionKey, RegionMeta> = {
   fr: { key: 'fr', label: 'France (FR)', shortLabel: 'FR', flag: '🇫🇷' },
   india: { key: 'india', label: 'India (IN)', shortLabel: 'India', flag: '🇮🇳' },
   intl: { key: 'intl', label: 'International', shortLabel: 'INTL', flag: '🌐' },
+  torrid: { key: 'torrid', label: 'Torrid (00–6)', shortLabel: 'Torrid', flag: '✦' },
 };
 
 export interface SizeRow {
@@ -107,6 +111,13 @@ export interface FamilyMemberSize {
   sizeValue: string;
   cmValue: string;
   brandNote?: string;
+  /** Optional Plus Size / Wide-Fit profile measurements */
+  isPlusProfile?: boolean;
+  bustCm?: string;
+  waistCm?: string;
+  hipCm?: string;
+  shoeWidth?: string;
+  calfCm?: string;
   updatedAt: string;
 }
 

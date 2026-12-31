@@ -5,13 +5,12 @@ import {
   Check,
   Code2,
   Link2,
-  Copy,
-  X,
 } from 'lucide-react';
 import { CATEGORY_ORDER, getDataset } from '../data';
 import { getSisterSizes } from '../data/bra';
 import { REGIONS, type RegionKey, type SizeCategory, type SubCategoryData } from '../data/types';
 import type { TranslationDict } from '../i18n/types';
+import { EmbedModal } from './EmbedModal';
 
 interface UniversalConverterProps {
   category: SizeCategory;
@@ -50,7 +49,6 @@ export function UniversalConverter({
 }: UniversalConverterProps) {
   const [copiedLink, setCopiedLink] = useState(false);
   const [embedOpen, setEmbedOpen] = useState(false);
-  const [copiedEmbed, setCopiedEmbed] = useState(false);
 
   const dataset = getDataset(category);
   const activeRow = subCategory.rows[selectedIndex] ?? subCategory.rows[0];
@@ -63,23 +61,12 @@ export function UniversalConverter({
       : {};
 
   const embedUrl = `https://www.sizeconverterglobal.com${window.location.pathname}?cat=${category}&gender=${subCategory.id}&from=${fromRegion}&val=${encodeURIComponent(fromValue)}&embed=true`;
-  const iframeSnippet = `<iframe src="${embedUrl}" width="100%" height="520" style="border:0;border-radius:12px;" loading="lazy" title="SizeConverterGlobal Widget"></iframe>`;
 
   const handleCopyShareLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
-    } catch {
-      // Fallback ignored gracefully
-    }
-  };
-
-  const handleCopyEmbed = async () => {
-    try {
-      await navigator.clipboard.writeText(iframeSnippet);
-      setCopiedEmbed(true);
-      setTimeout(() => setCopiedEmbed(false), 2000);
     } catch {
       // Fallback ignored gracefully
     }
@@ -296,11 +283,11 @@ export function UniversalConverter({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setEmbedOpen((v) => !v)}
+                  onClick={() => setEmbedOpen(true)}
                   className="flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Code2 className="h-3.5 w-3.5" />
-                  {dict.converter.embedWidget}
+                  Copy Embed Code
                 </button>
               </>
             )}
@@ -342,36 +329,13 @@ export function UniversalConverter({
           </div>
         </div>
 
-        {/* Optional Embed Snippet Panel */}
-        {embedOpen && !embedMode && (
-          <div className="mt-5 rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 dark:border-indigo-900/70 dark:bg-indigo-950/30">
-            <div className="flex items-center justify-between gap-2">
-              <div className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
-                Embed this ad-free widget on Shopify or your blog (?embed=true)
-              </div>
-              <button
-                type="button"
-                onClick={() => setEmbedOpen(false)}
-                aria-label="Close embed panel"
-                className="text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
-              <code className="block flex-1 overflow-x-auto rounded-lg border border-indigo-200 bg-white px-3 py-2 font-mono text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
-                {iframeSnippet}
-              </code>
-              <button
-                type="button"
-                onClick={handleCopyEmbed}
-                className="flex h-10 items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 text-xs font-semibold text-white hover:bg-indigo-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {copiedEmbed ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {copiedEmbed ? 'Copied' : 'Copy HTML'}
-              </button>
-            </div>
-          </div>
+        {/* Embed Modal Dialog for Shopify & blogs (?embed=true) */}
+        {!embedMode && (
+          <EmbedModal
+            open={embedOpen}
+            embedUrl={embedUrl}
+            onClose={() => setEmbedOpen(false)}
+          />
         )}
       </div>
     </section>

@@ -7,7 +7,7 @@ import { REGIONS } from '../data/types';
  */
 export function downloadFamilyCardPng(entries: FamilyMemberSize[]) {
   const width = 1080;
-  const rowHeight = 68;
+  const rowHeight = 82;
   const headerHeight = 160;
   const footerHeight = 90;
   const contentRows = Math.max(entries.length, 1);
@@ -33,7 +33,7 @@ export function downloadFamilyCardPng(entries: FamilyMemberSize[]) {
   // Title block
   ctx.fillStyle = '#0f172a';
   ctx.font = 'bold 42px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('Family Size Card', 56, 86);
+  ctx.fillText('Family & Plus-Size Card', 56, 86);
 
   ctx.fillStyle = '#64748b';
   ctx.font = '500 22px "DM Sans", system-ui, sans-serif';
@@ -55,16 +55,16 @@ export function downloadFamilyCardPng(entries: FamilyMemberSize[]) {
   ctx.fillStyle = '#334155';
   ctx.font = '600 18px "DM Sans", system-ui, sans-serif';
   ctx.fillText('Person', 76, tableTop + 30);
-  ctx.fillText('Category', 310, tableTop + 30);
-  ctx.fillText('Size', 580, tableTop + 30);
-  ctx.fillText('Length / CM', 740, tableTop + 30);
-  ctx.fillText('Brand Note', 880, tableTop + 30);
+  ctx.fillText('Category', 290, tableTop + 30);
+  ctx.fillText('Size', 530, tableTop + 30);
+  ctx.fillText('Metrics / Fit Profile', 690, tableTop + 30);
+  ctx.fillText('Brand Note', 900, tableTop + 30);
 
   let y = tableTop + 46;
   if (entries.length === 0) {
     ctx.fillStyle = '#64748b';
     ctx.font = '400 22px "DM Sans", system-ui, sans-serif';
-    ctx.fillText('No saved sizes yet. Add entries on SizeConverterGlobal.com.', 76, y + 44);
+    ctx.fillText('No saved sizes yet. Add entries on SizeConverterGlobal.com.', 76, y + 48);
   } else {
     entries.forEach((item, idx) => {
       if (idx % 2 === 1) {
@@ -81,29 +81,46 @@ export function downloadFamilyCardPng(entries: FamilyMemberSize[]) {
 
       ctx.fillStyle = '#0f172a';
       ctx.font = '600 21px "DM Sans", system-ui, sans-serif';
-      ctx.fillText(item.memberName.slice(0, 18), 76, y + 32);
+      ctx.fillText(item.memberName.slice(0, 17), 76, y + 36);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '400 16px "DM Sans", system-ui, sans-serif';
-      ctx.fillText(item.relation, 76, y + 54);
+      ctx.font = '400 15px "DM Sans", system-ui, sans-serif';
+      ctx.fillText(
+        `${item.relation}${item.isPlusProfile ? ' · Plus' : ''}`,
+        76,
+        y + 58
+      );
 
       ctx.fillStyle = '#334155';
-      ctx.font = '500 20px "DM Sans", system-ui, sans-serif';
+      ctx.font = '500 18px "DM Sans", system-ui, sans-serif';
       const catText = `${item.category.charAt(0).toUpperCase()}${item.category.slice(1)} (${item.subCategory})`;
-      ctx.fillText(catText.slice(0, 22), 310, y + 42);
+      ctx.fillText(catText.slice(0, 22), 290, y + 46);
 
       ctx.fillStyle = '#059669';
-      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.font = '700 21px "JetBrains Mono", monospace';
       const regionShort = REGIONS[item.region]?.shortLabel ?? item.region.toUpperCase();
-      ctx.fillText(`${regionShort} ${item.sizeValue}`, 580, y + 42);
+      ctx.fillText(`${regionShort} ${item.sizeValue}`.slice(0, 14), 530, y + 46);
 
       ctx.fillStyle = '#0f172a';
-      ctx.font = '500 20px "JetBrains Mono", monospace';
-      ctx.fillText(item.cmValue ? `${item.cmValue} cm` : '—', 740, y + 42);
+      ctx.font = '500 17px "JetBrains Mono", monospace';
+      ctx.fillText(item.cmValue ? `${item.cmValue} cm` : '—', 690, y + 34);
+
+      const extras = [
+        item.bustCm ? `B${item.bustCm}` : '',
+        item.waistCm ? `W${item.waistCm}` : '',
+        item.hipCm ? `H${item.hipCm}` : '',
+        item.shoeWidth ? item.shoeWidth.split(' ')[0] : '',
+        item.calfCm ? `C${item.calfCm}` : '',
+      ].filter(Boolean);
+      if (extras.length > 0) {
+        ctx.fillStyle = '#4f46e5';
+        ctx.font = '500 13px "JetBrains Mono", monospace';
+        ctx.fillText(extras.join(' · ').slice(0, 26), 690, y + 58);
+      }
 
       ctx.fillStyle = '#475569';
-      ctx.font = '400 18px "DM Sans", system-ui, sans-serif';
-      ctx.fillText((item.brandNote || '—').slice(0, 16), 880, y + 42);
+      ctx.font = '400 17px "DM Sans", system-ui, sans-serif';
+      ctx.fillText((item.brandNote || '—').slice(0, 14), 900, y + 46);
 
       y += rowHeight;
     });

@@ -4,6 +4,7 @@ export const EN_DICT: TranslationDict = {
   nav: {
     shoes: 'Shoes',
     clothing: 'Clothing',
+    plusSize: 'Plus Size',
     brands: 'Brands',
     vault: 'Family Vault',
     guides: 'Guides',
@@ -11,6 +12,8 @@ export const EN_DICT: TranslationDict = {
   categories: {
     shoes: 'Footwear',
     clothing: 'Clothing',
+    'plus-size': 'Plus Size',
+    'big-tall': 'Big & Tall',
     bra: 'Bra Sizes',
     ring: 'Ring Sizes',
     hat: 'Hats / Caps',

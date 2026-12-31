@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { getDataset } from '../data';
 import { convertBrandIndex, getBrandsByCategory } from '../data/brands';
 import { REGIONS, type FitStatus, type SizeCategory } from '../data/types';
 import type { TranslationDict } from '../i18n/types';
+import { PlusBrandMatcherPanel } from './PlusBrandMatcherPanel';
 
 interface BrandMatcherProps {
   category: SizeCategory;
@@ -12,7 +13,7 @@ interface BrandMatcherProps {
   sourceBrandId: string;
   targetBrandId: string;
   dict: TranslationDict;
-  onChangeBrandCategory: (cat: 'shoes' | 'clothing') => void;
+  onChangeBrandCategory: (cat: 'shoes' | 'clothing' | 'plus-size') => void;
   onChangeSourceBrand: (id: string) => void;
   onChangeTargetBrand: (id: string) => void;
   onSelectIndex: (idx: number) => void;
@@ -45,7 +46,25 @@ export function BrandMatcher({
   onSelectIndex,
 }: BrandMatcherProps) {
   const [brandQuery, setBrandQuery] = useState('');
-  const brandCategory: 'shoes' | 'clothing' = category === 'clothing' ? 'clothing' : 'shoes';
+  const [matcherMode, setMatcherMode] = useState<'shoes' | 'clothing' | 'plus'>(() =>
+    category === 'plus-size' || category === 'big-tall'
+      ? 'plus'
+      : category === 'clothing'
+      ? 'clothing'
+      : 'shoes'
+  );
+
+  useEffect(() => {
+    if (category === 'plus-size' || category === 'big-tall') {
+      setMatcherMode('plus');
+    } else if (category === 'clothing') {
+      setMatcherMode('clothing');
+    } else if (category === 'shoes') {
+      setMatcherMode('shoes');
+    }
+  }, [category]);
+
+  const brandCategory: 'shoes' | 'clothing' = matcherMode === 'clothing' ? 'clothing' : 'shoes';
   const brands = getBrandsByCategory(brandCategory);
 
   const filteredBrands = useMemo(() => {
@@ -93,23 +112,28 @@ export function BrandMatcher({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-            {dict.brands.title}
+            {matcherMode === 'plus'
+              ? 'Torrid & Plus-Size Brand Fit Matcher'
+              : dict.brands.title}
           </h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            {dict.brands.subtitle} ({brands.length} {brandCategory === 'shoes' ? 'footwear' : 'apparel'} brands)
+            {matcherMode === 'plus'
+              ? 'Instant Torrid 00–6 conversion, extended bra calculator, and 11 inclusive brand fit notes.'
+              : `${dict.brands.subtitle} (${brands.length} ${brandCategory === 'shoes' ? 'footwear' : 'apparel'} brands)`}
           </p>
         </div>
 
         {/* Category segmented switcher for Brand Matcher */}
-        <div className="inline-flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800 self-start">
+        <div className="inline-flex flex-wrap rounded-lg bg-slate-100 p-1 dark:bg-slate-800 self-start">
           <button
             type="button"
             onClick={() => {
               setBrandQuery('');
+              setMatcherMode('shoes');
               onChangeBrandCategory('shoes');
             }}
             className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              brandCategory === 'shoes'
+              matcherMode === 'shoes'
                 ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
             }`}
@@ -120,18 +144,38 @@ export function BrandMatcher({
             type="button"
             onClick={() => {
               setBrandQuery('');
+              setMatcherMode('clothing');
               onChangeBrandCategory('clothing');
             }}
             className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              brandCategory === 'clothing'
+              matcherMode === 'clothing'
                 ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
                 : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
             }`}
           >
             Apparel (18)
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setBrandQuery('');
+              setMatcherMode('plus');
+            }}
+            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              matcherMode === 'plus'
+                ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
+                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+            }`}
+          >
+            Plus / Torrid (11)
+          </button>
         </div>
       </div>
+
+      {matcherMode === 'plus' ? (
+        <PlusBrandMatcherPanel defaultTab={subCategoryId === 'plus-bra' ? 'bra' : 'torrid'} />
+      ) : (
+        <>
 
       {/* Controls */}
       <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -296,6 +340,8 @@ export function BrandMatcher({
           ))}
         </div>
       </div>
+        </>
+      )}
     </section>
   );
 }

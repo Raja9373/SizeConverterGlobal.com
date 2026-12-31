@@ -2,6 +2,7 @@ export interface TranslationDict {
   nav: {
     shoes: string;
     clothing: string;
+    plusSize: string;
     brands: string;
     vault: string;
     guides: string;
@@ -9,6 +10,8 @@ export interface TranslationDict {
   categories: {
     shoes: string;
     clothing: string;
+    'plus-size': string;
+    'big-tall': string;
     bra: string;
     ring: string;
     hat: string;

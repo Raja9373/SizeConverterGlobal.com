@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
+import { findClosestRowByCm } from '../data';
+import { getCalfTier, SHOE_WIDTH_TIERS } from '../data/plusSize';
 import type { SizeRow, SubCategoryData } from '../data/types';
 import type { TranslationDict } from '../i18n/types';
-import { findClosestRowByCm } from '../data';
 
 interface VisualRulerProps {
   subCategory: SubCategoryData;
@@ -16,10 +17,19 @@ export function VisualRuler({
   dict,
   onSelectIndex,
 }: VisualRulerProps) {
+  const [extraMode, setExtraMode] = useState<'none' | 'width' | 'calf'>(() =>
+    subCategory.id === 'wide-calf'
+      ? 'calf'
+      : subCategory.id === 'wide-shoe'
+      ? 'width'
+      : 'none'
+  );
+  const [selectedWidthId, setSelectedWidthId] = useState('wide');
+  const [calfCm, setCalfCm] = useState(41);
+
   const activeRow: SizeRow = subCategory.rows[selectedIndex] ?? subCategory.rows[0];
   const cmVal = activeRow.measureCm;
   const inchVal = (cmVal / 2.54).toFixed(2);
-  const trackRef = useRef<HTMLDivElement>(null);
 
   const min = subCategory.rulerMinCm;
   const max = subCategory.rulerMaxCm;
@@ -31,14 +41,18 @@ export function VisualRuler({
   const minorPerMajor = 4;
   const totalMinor = majorTicks * minorPerMajor;
 
-  useEffect(() => {
-    // Keep visual focus aligned smoothly on category switches
-  }, [subCategory.id]);
-
   const primaryBadgeRegion = subCategory.defaultFrom;
   const secondaryBadgeRegion = subCategory.defaultTo;
   const primaryVal = activeRow.values[primaryBadgeRegion] ?? activeRow.values.cm ?? '';
   const secondaryVal = activeRow.values[secondaryBadgeRegion] ?? activeRow.values.eu ?? '';
+
+  const activeWidth =
+    SHOE_WIDTH_TIERS.find((w) => w.id === selectedWidthId) ?? SHOE_WIDTH_TIERS[2];
+  const baseFootWidthCm = subCategory.id === 'wide-shoe' || (cmVal >= 20 && cmVal <= 34)
+    ? Math.max(8.2, cmVal * 0.37)
+    : 10.0;
+  const estWidthCm = baseFootWidthCm + activeWidth.menOffsetCm;
+  const activeCalfTier = getCalfTier(calfCm);
 
   return (
     <section
@@ -61,7 +75,7 @@ export function VisualRuler({
               {subCategory.measureLabel}
             </div>
             <div className="num-tabular font-mono text-2xl font-bold text-slate-900 dark:text-white">
-              {cmVal.toFixed(subCategory.rulerStepCm < 0.5 ? 1 : 1)} cm
+              {cmVal.toFixed(1)} cm
               <span className="ms-2 text-sm font-medium text-slate-500 dark:text-slate-400">
                 / {inchVal}&quot;
               </span>
@@ -80,7 +94,7 @@ export function VisualRuler({
       </div>
 
       {/* Live SVG Precision Ruler */}
-      <div className="mt-6" ref={trackRef} dir="ltr">
+      <div className="mt-6" dir="ltr">
         <div className="relative mb-2 h-11 w-full select-none overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
           {/* Active filled progress bar */}
           <div
@@ -146,6 +160,90 @@ export function VisualRuler({
             {max.toFixed(1)} cm ({(max / 2.54).toFixed(1)}&quot;)
           </span>
         </div>
+      </div>
+
+      {/* Foot Width & Calf Circumference Toggle */}
+      <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+            Wide-Fit &amp; Boot Check
+          </span>
+          <div className="inline-flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+            <button
+              type="button"
+              onClick={() => setExtraMode(extraMode === 'width' ? 'none' : 'width')}
+              className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                extraMode === 'width'
+                  ? 'bg-white text-emerald-700 shadow-xs dark:bg-slate-900 dark:text-emerald-400'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+              }`}
+            >
+              Foot Width (2E / 4E)
+            </button>
+            <button
+              type="button"
+              onClick={() => setExtraMode(extraMode === 'calf' ? 'none' : 'calf')}
+              className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                extraMode === 'calf'
+                  ? 'bg-white text-emerald-700 shadow-xs dark:bg-slate-900 dark:text-emerald-400'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+              }`}
+            >
+              Calf Circumference
+            </button>
+          </div>
+        </div>
+
+        {extraMode === 'width' && (
+          <div className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+            <div className="flex flex-wrap gap-1.5">
+              {SHOE_WIDTH_TIERS.map((tier) => (
+                <button
+                  key={tier.id}
+                  type="button"
+                  onClick={() => setSelectedWidthId(tier.id)}
+                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    tier.id === activeWidth.id
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                  }`}
+                >
+                  {tier.label} ({tier.code})
+                </button>
+              ))}
+            </div>
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span className="num-tabular font-mono font-bold text-slate-900 dark:text-white">
+                Width Code: {activeWidth.code} · Est. {estWidthCm.toFixed(1)} cm ({(estWidthCm / 2.54).toFixed(2)}&quot;)
+              </span>
+              <span className="text-slate-600 dark:text-slate-400">{activeWidth.tip}</span>
+            </div>
+          </div>
+        )}
+
+        {extraMode === 'calf' && (
+          <div className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <span className="num-tabular font-mono text-sm font-bold text-slate-900 dark:text-white">
+                {calfCm} cm ({(calfCm / 2.54).toFixed(1)}&quot;)
+              </span>
+              <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                {activeCalfTier.label} ({activeCalfTier.rangeIn})
+              </span>
+            </div>
+            <input
+              type="range"
+              min={34}
+              max={52}
+              step={0.5}
+              value={calfCm}
+              onChange={(e) => setCalfCm(parseFloat(e.target.value))}
+              aria-label="Adjust calf circumference in centimeters"
+              className="ruler-slider w-full"
+            />
+            <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">{activeCalfTier.note}</p>
+          </div>
+        )}
       </div>
     </section>
   );

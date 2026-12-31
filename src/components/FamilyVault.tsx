@@ -31,6 +31,12 @@ export function FamilyVault({
   const [relation, setRelation] = useState<FamilyMemberSize['relation']>('Self');
   const [brandNote, setBrandNote] = useState('');
   const [formOpen, setFormOpen] = useState(false);
+  const [isPlusProfile, setIsPlusProfile] = useState(false);
+  const [bustCm, setBustCm] = useState('');
+  const [waistCm, setWaistCm] = useState('');
+  const [hipCm, setHipCm] = useState('');
+  const [shoeWidth, setShoeWidth] = useState('');
+  const [calfCm, setCalfCm] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,9 +50,21 @@ export function FamilyVault({
       sizeValue: currentSizeVal,
       cmValue: currentCmVal,
       brandNote: brandNote.trim() || undefined,
+      isPlusProfile: isPlusProfile || undefined,
+      bustCm: isPlusProfile && bustCm.trim() ? bustCm.trim() : undefined,
+      waistCm: isPlusProfile && waistCm.trim() ? waistCm.trim() : undefined,
+      hipCm: isPlusProfile && hipCm.trim() ? hipCm.trim() : undefined,
+      shoeWidth: isPlusProfile && shoeWidth.trim() ? shoeWidth.trim() : undefined,
+      calfCm: isPlusProfile && calfCm.trim() ? calfCm.trim() : undefined,
     });
     setName('');
     setBrandNote('');
+    setBustCm('');
+    setWaistCm('');
+    setHipCm('');
+    setShoeWidth('');
+    setCalfCm('');
+    setIsPlusProfile(false);
     setFormOpen(false);
   };
 
@@ -98,45 +116,102 @@ export function FamilyVault({
       {formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="no-print mt-4 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.2fr_auto] dark:border-slate-800 dark:bg-slate-950/60"
+          className="no-print mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60"
         >
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Name (e.g., Maya, Alex, Leo)"
-            className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          />
-          <select
-            value={relation}
-            onChange={(e) => setRelation(e.target.value as FamilyMemberSize['relation'])}
-            className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          >
-            <option value="Self">Self</option>
-            <option value="Spouse / Partner">Spouse / Partner</option>
-            <option value="Child">Child</option>
-            <option value="Parent">Parent</option>
-            <option value="Gift">Gift</option>
-          </select>
-          <input
-            type="text"
-            value={brandNote}
-            onChange={(e) => setBrandNote(e.target.value)}
-            placeholder="Brand note (e.g., Nike US 10)"
-            className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          />
-          <button
-            type="submit"
-            className="h-10 rounded-lg bg-slate-900 px-4 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Save {REGIONS[currentRegion].shortLabel} {currentSizeVal}
-          </button>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.2fr_auto]">
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Name (e.g., Maya, Alex, Leo)"
+              className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            />
+            <select
+              value={relation}
+              onChange={(e) => setRelation(e.target.value as FamilyMemberSize['relation'])}
+              className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            >
+              <option value="Self">Self</option>
+              <option value="Spouse / Partner">Spouse / Partner</option>
+              <option value="Child">Child</option>
+              <option value="Parent">Parent</option>
+              <option value="Gift">Gift</option>
+            </select>
+            <input
+              type="text"
+              value={brandNote}
+              onChange={(e) => setBrandNote(e.target.value)}
+              placeholder="Brand note (e.g., Torrid 2, Nike 2E)"
+              className="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            />
+            <button
+              type="submit"
+              className="h-10 rounded-lg bg-slate-900 px-4 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Save {REGIONS[currentRegion].shortLabel} {currentSizeVal}
+            </button>
+          </div>
+
+          <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={isPlusProfile}
+              onChange={(e) => setIsPlusProfile(e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+            />
+            Include Plus Size Profile measurements (Bust / Waist / Hip / Width / Calf)
+          </label>
+
+          {isPlusProfile && (
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+              <input
+                type="text"
+                value={bustCm}
+                onChange={(e) => setBustCm(e.target.value)}
+                placeholder="Bust (cm)"
+                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              />
+              <input
+                type="text"
+                value={waistCm}
+                onChange={(e) => setWaistCm(e.target.value)}
+                placeholder="Waist (cm)"
+                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              />
+              <input
+                type="text"
+                value={hipCm}
+                onChange={(e) => setHipCm(e.target.value)}
+                placeholder="Hip (cm)"
+                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              />
+              <select
+                value={shoeWidth}
+                onChange={(e) => setShoeWidth(e.target.value)}
+                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              >
+                <option value="">Width (opt)</option>
+                <option value="Narrow (2A/B)">Narrow (2A/B)</option>
+                <option value="Standard (B/D)">Standard (B/D)</option>
+                <option value="Wide (D/2E)">Wide (D/2E)</option>
+                <option value="Extra Wide (2E/4E)">Extra Wide (2E/4E)</option>
+                <option value="XX-Wide (6E)">XX-Wide (6E)</option>
+              </select>
+              <input
+                type="text"
+                value={calfCm}
+                onChange={(e) => setCalfCm(e.target.value)}
+                placeholder="Calf (cm)"
+                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              />
+            </div>
+          )}
         </form>
       )}
 
       {/* Print-only title */}
       <div className="print-only mb-3 text-xs text-slate-500">
-        SizeConverterGlobal.com · Printable Family Size Chart
+        SizeConverterGlobal.com · Printable Family &amp; Plus-Size Chart
       </div>
 
       {/* Vault Table or Empty State */}
@@ -157,51 +232,67 @@ export function FamilyVault({
                 <th className="py-2.5 pe-4 text-start">Person</th>
                 <th className="py-2.5 px-3 text-start">Category</th>
                 <th className="py-2.5 px-3 text-start">Saved Size</th>
-                <th className="py-2.5 px-3 text-start">Length</th>
-                <th className="py-2.5 px-3 text-start">Brand Note</th>
+                <th className="py-2.5 px-3 text-start">Measurements</th>
+                <th className="py-2.5 px-3 text-start">Brand / Fit Note</th>
                 <th className="no-print py-2.5 ps-3 text-end">Action</th>
               </tr>
             </thead>
             <tbody>
-              {entries.map((item) => (
-                <tr
-                  key={item.id}
-                  className="border-b border-slate-100 last:border-0 dark:border-slate-800/70"
-                >
-                  <td className="py-3 pe-4">
-                    <div className="font-semibold text-slate-900 dark:text-white">
-                      {item.memberName}
-                    </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
-                      {item.relation}
-                    </div>
-                  </td>
-                  <td className="py-3 px-3 text-slate-700 dark:text-slate-300 capitalize">
-                    {item.category}
-                    <span className="text-xs text-slate-400"> · {item.subCategory}</span>
-                  </td>
-                  <td className="num-tabular py-3 px-3 font-mono font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
-                    {REGIONS[item.region]?.shortLabel ?? item.region.toUpperCase()}{' '}
-                    {item.sizeValue}
-                  </td>
-                  <td className="num-tabular py-3 px-3 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                    {item.cmValue ? `${item.cmValue} cm` : '—'}
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 dark:text-slate-400">
-                    {item.brandNote || '—'}
-                  </td>
-                  <td className="no-print py-3 ps-3 text-end">
-                    <button
-                      type="button"
-                      onClick={() => onDeleteEntry(item.id)}
-                      aria-label={`Remove ${item.memberName}`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 transition-colors cursor-pointer"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
+              {entries.map((item) => {
+                const profileParts = [
+                  item.bustCm ? `B:${item.bustCm}` : '',
+                  item.waistCm ? `W:${item.waistCm}` : '',
+                  item.hipCm ? `H:${item.hipCm}` : '',
+                  item.shoeWidth ? item.shoeWidth : '',
+                  item.calfCm ? `Calf:${item.calfCm}cm` : '',
+                ].filter(Boolean);
+
+                return (
+                  <tr
+                    key={item.id}
+                    className="border-b border-slate-100 last:border-0 dark:border-slate-800/70"
+                  >
+                    <td className="py-3 pe-4">
+                      <div className="font-semibold text-slate-900 dark:text-white">
+                        {item.memberName}
+                      </div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                        {item.relation}
+                        {item.isPlusProfile ? ' · Plus Profile' : ''}
+                      </div>
+                    </td>
+                    <td className="py-3 px-3 text-slate-700 dark:text-slate-300 capitalize">
+                      {item.category}
+                      <span className="text-xs text-slate-400"> · {item.subCategory}</span>
+                    </td>
+                    <td className="num-tabular py-3 px-3 font-mono font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                      {REGIONS[item.region]?.shortLabel ?? item.region.toUpperCase()}{' '}
+                      {item.sizeValue}
+                    </td>
+                    <td className="num-tabular py-3 px-3 font-mono text-xs text-slate-600 dark:text-slate-300">
+                      <div>{item.cmValue ? `${item.cmValue} cm` : '—'}</div>
+                      {profileParts.length > 0 && (
+                        <div className="mt-0.5 text-[11px] text-indigo-700 dark:text-indigo-400">
+                          {profileParts.join(' · ')}
+                        </div>
+                      )}
+                    </td>
+                    <td className="py-3 px-3 text-slate-600 dark:text-slate-400">
+                      {item.brandNote || '—'}
+                    </td>
+                    <td className="no-print py-3 ps-3 text-end">
+                      <button
+                        type="button"
+                        onClick={() => onDeleteEntry(item.id)}
+                        aria-label={`Remove ${item.memberName}`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

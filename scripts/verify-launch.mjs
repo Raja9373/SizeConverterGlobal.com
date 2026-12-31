@@ -8,7 +8,7 @@ function check(cond, msg) {
   if (!cond) errors.push(msg);
 }
 
-// 1. Validate ads.txt & robots.txt
+// 1. Validate ads.txt, robots.txt, IndexNow key, and social assets
 const adsPath = path.join(root, 'public', 'ads.txt');
 check(fs.existsSync(adsPath), 'Missing public/ads.txt');
 if (fs.existsSync(adsPath)) {
@@ -19,19 +19,31 @@ if (fs.existsSync(adsPath)) {
   );
 }
 
-const robotsPath = path.join(root, 'public', 'robots.txt');
-check(fs.existsSync(robotsPath), 'Missing public/robots.txt');
+check(fs.existsSync(path.join(root, 'public', 'robots.txt')), 'Missing public/robots.txt');
+check(
+  fs.existsSync(path.join(root, 'public', 'sizeconverterglobal-indexnow-v1.txt')),
+  'Missing public/sizeconverterglobal-indexnow-v1.txt'
+);
+check(fs.existsSync(path.join(root, 'public', 'og-image.png')), 'Missing public/og-image.png');
+check(
+  fs.existsSync(path.join(root, 'public', 'pin-shoe-chart.png')),
+  'Missing public/pin-shoe-chart.png'
+);
 
-// 2. Validate sitemap index
+// 2. Validate sitemap index & split files
 const sitemapPath = path.join(root, 'public', 'sitemap.xml');
 check(fs.existsSync(sitemapPath), 'Missing public/sitemap.xml (run scripts/generate-sitemaps.mjs)');
 
-// 3. Validate index.html canonical & JSON-LD
+// 3. Validate index.html canonical, og:image, twitter:image & JSON-LD
 const indexPath = path.join(root, 'index.html');
 const html = fs.readFileSync(indexPath, 'utf8');
 check(
   html.includes('href="https://www.sizeconverterglobal.com/"'),
   'index.html missing www canonical link'
+);
+check(
+  html.includes('content="https://www.sizeconverterglobal.com/og-image.png"'),
+  'index.html missing og:image / twitter:image pointing to /og-image.png'
 );
 const titleMatch = html.match(/<title>([^<]+)<\/title>/);
 check(Boolean(titleMatch), 'index.html missing <title>');
@@ -59,7 +71,7 @@ if (jsonLdMatch) {
   }
 }
 
-// 4. Validate SEO route title/description/quickAnswer lengths in src/data/seoRoutes.ts
+// 4. Validate SEO route title/description/quickAnswer counts in src/data/seoRoutes.ts
 const seoSource = fs.readFileSync(path.join(root, 'src', 'data', 'seoRoutes.ts'), 'utf8');
 const titles = [...seoSource.matchAll(/title:\s*(['"])(.*?)\1/g)].map((m) => m[2]);
 const descs = [...seoSource.matchAll(/description:\s*\n?\s*(['"])(.*?)\1/g)].map((m) => m[2]);
@@ -74,13 +86,44 @@ for (const d of descs) {
   }
 }
 
-// 5. Validate dist/ output exists if built
+// 5. Validate dist/ output, 41-entry hreflang cluster, and /ar/ dir="rtl"
 const distIndex = path.join(root, 'dist', 'index.html');
-if (!fs.existsSync(distIndex)) {
-  errors.push('Missing dist/index.html (run npm run build first)');
+check(fs.existsSync(distIndex), 'Missing dist/index.html (run npm run build first)');
+if (fs.existsSync(distIndex)) {
+  const dHtml = fs.readFileSync(distIndex, 'utf8');
+  const hreflangCount = (dHtml.match(/rel="alternate"\s+hreflang="/g) || []).length;
+  check(hreflangCount === 41, `dist/index.html expected 41 hreflang entries, found ${hreflangCount}`);
+}
+const distAr = path.join(root, 'dist', 'ar', 'index.html');
+check(fs.existsSync(distAr), 'Missing dist/ar/index.html');
+if (fs.existsSync(distAr)) {
+  const arHtml = fs.readFileSync(distAr, 'utf8');
+  check(/dir="rtl"/i.test(arHtml), 'dist/ar/index.html missing dir="rtl"');
+}
+for (const sampleRoute of [
+  'shoe-size-converter',
+  'brand-size/nike-to-adidas',
+  'brand-size/crocs-size-chart',
+  'plus-size-converter',
+  'plus-size-converter/torrid-size-chart',
+]) {
+  const p = path.join(root, 'dist', sampleRoute, 'index.html');
+  check(fs.existsSync(p), `Missing prerendered dist/${sampleRoute}/index.html`);
+  if (fs.existsSync(p)) {
+    const rHtml = fs.readFileSync(p, 'utf8');
+    check(
+      rHtml.includes(`href="https://www.sizeconverterglobal.com/${sampleRoute}/"`),
+      `dist/${sampleRoute}/index.html missing self-referencing canonical`
+    );
+    const rHreflangs = (rHtml.match(/rel="alternate"\s+hreflang="/g) || []).length;
+    check(
+      rHreflangs === 41,
+      `dist/${sampleRoute}/index.html expected 41 hreflang entries, found ${rHreflangs}`
+    );
+  }
 }
 
-// 6. Validate vercel.json
+// 6. Validate vercel.json and .npmrc
 const vercelPath = path.join(root, 'vercel.json');
 check(fs.existsSync(vercelPath), 'Missing vercel.json');
 if (fs.existsSync(vercelPath)) {
@@ -92,6 +135,7 @@ if (fs.existsSync(vercelPath)) {
     errors.push(`Invalid vercel.json: ${e.message}`);
   }
 }
+check(fs.existsSync(path.join(root, '.npmrc')), 'Missing .npmrc');
 
 if (errors.length > 0) {
   console.error('Launch verification FAILED:');
@@ -100,5 +144,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Launch verification PASSED (${titles.length} routes inspected, ads.txt, robots.txt, sitemap.xml, vercel.json, dist/ verified).`
+  `Launch verification PASSED (${titles.length} routes, 41 hreflang entries, /ar/ RTL, og-image.png, pin-shoe-chart.png, ads.txt, robots.txt, sitemap.xml, vercel.json, .npmrc verified).`
 );

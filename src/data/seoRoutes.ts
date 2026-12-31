@@ -21,6 +21,17 @@ export const TRENDING_GLOBAL_CONVERSIONS = [
   { label: "Levi's to Uniqlo Chart", href: '/brand-size/levis-to-uniqlo/', meta: 'Brands · Denim/Basics' },
 ];
 
+export const TRENDING_PLUS_SIZE_CONVERSIONS = [
+  { label: 'Plus Size Converter Hub', href: '/plus-size-converter/', meta: '0X–6X · 12W–34W' },
+  { label: 'Women Plus US to UK', href: '/plus-size-converter/women-us-to-uk/', meta: 'Curves · UK 14–36' },
+  { label: 'Women Plus US to EU', href: '/plus-size-converter/women-us-to-eu/', meta: 'Curves · EU 42–64' },
+  { label: 'Torrid Size Chart (00–6)', href: '/plus-size-converter/torrid-size-chart/', meta: 'Numeric ↔ US 10–30' },
+  { label: 'Big & Tall Size Chart', href: '/plus-size-converter/big-and-tall-chart/', meta: '1XL–6XL · Suits 46–64' },
+  { label: 'Wide Shoe Width Chart', href: '/plus-size-converter/wide-shoe-width-chart/', meta: '2E / 4E / 6E Guide' },
+  { label: 'Wide-Calf Boot Chart', href: '/plus-size-converter/wide-calf-boot-chart/', meta: '34–50+ cm Shafts' },
+  { label: 'Plus Size Bra (38–54)', href: '/plus-size-converter/plus-size-bra-chart/', meta: 'Bands 38–54 · D–K' },
+];
+
 const SHARED_TRENDING = TRENDING_GLOBAL_CONVERSIONS.slice(0, 6);
 
 export const SEO_ROUTES: SeoRouteConfig[] = [
@@ -849,6 +860,351 @@ export const SEO_ROUTES: SeoRouteConfig[] = [
       { label: 'Shoe Size Converter', href: '/shoe-size-converter/', meta: 'All Brands' },
     ],
     trendingLinks: SHARED_TRENDING,
+  },
+  // Plus Size, Big & Tall, and Wide-Fit Routes
+  {
+    path: '/plus-size-converter/',
+    pageType: 'hub',
+    category: 'plus-size',
+    subCategory: 'women-dresses',
+    defaultFrom: 'us',
+    defaultTo: 'uk',
+    defaultValIndex: 4,
+    h1: 'Plus Size, Big & Tall & Wide-Fit Size Converter',
+    title: 'Plus Size Converter – US, UK, EU, AU, Torrid & India',
+    description:
+      'Convert women plus sizes (0X–6X, 12W–34W), men Big & Tall, extended bras, wide-fit shoes, and wide-calf boots across US, UK, EU, AU, and India charts.',
+    quickAnswer:
+      'A standard **US Plus 20W (2X)** converts to **UK 22–24, EU 50–52, AU 22–24, Torrid Size 2, and India 4XL / 48"**, anchored to a **122 cm (48") bust** and **130 cm (51") hip**. Switch tabs below for dresses, jeans, Big & Tall, plus bras, wide shoes, or wide-calf boots.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Plus Size Converter', path: '/plus-size-converter/' },
+    ],
+    faqs: [
+      {
+        question: 'How do US Plus sizes convert to UK and EU curve sizes?',
+        answer:
+          'US plus sizes generally sit 2 to 4 numbers below UK tags and about 30 to 32 numbers below EU tags. For example, US 18W–20W (2X) aligns closely with UK 22–24 and EU 50–52.',
+      },
+      {
+        question: 'Is a US 1X the same as XL?',
+        answer:
+          'No. Plus-size 1X (16W–18W) is cut with more bust, waist, and hip ease than straight-size XL (14–16), giving noticeably roomier armhole and thigh proportions.',
+      },
+      {
+        question: 'Which body measurement should I prioritize when buying plus-size clothing?',
+        answer:
+          'Match your largest circumference first: bust for button-down tops and structured dresses, hips for non-stretch jeans, and waist for high-rise trousers and belts.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Women Plus US to UK', href: '/plus-size-converter/women-us-to-uk/', meta: '12W–34W ↔ UK 14–36' },
+      { label: 'Women Plus US to EU', href: '/plus-size-converter/women-us-to-eu/', meta: '0X–6X ↔ EU 42–64' },
+      { label: 'Torrid Size Chart', href: '/plus-size-converter/torrid-size-chart/', meta: 'Sizes 00–6' },
+      { label: 'Big & Tall Chart', href: '/plus-size-converter/big-and-tall-chart/', meta: '1XL–6XL · Suits' },
+    ],
+    trendingLinks: TRENDING_PLUS_SIZE_CONVERSIONS.slice(2, 8),
+  },
+  {
+    path: '/plus-size-converter/women-us-to-uk/',
+    pageType: 'converter',
+    category: 'plus-size',
+    subCategory: 'women-dresses',
+    defaultFrom: 'us',
+    defaultTo: 'uk',
+    defaultValIndex: 4,
+    h1: "Women's Plus Size US to UK Converter & Curve Chart",
+    title: "Women's Plus Size US to UK Converter & Curve Chart",
+    description:
+      'Convert US plus sizes 12W–34W (0X–6X) to UK 14–36 curves with exact bust, waist, and hip measurements in cm and inches for dresses, tops, and denim.',
+    quickAnswer:
+      'To convert **US Plus to UK**, add **4 numeric sizes**: **US 16W (1X) = UK 20**, **US 20W (2X) = UK 24**, and **US 24W (3X) = UK 28**. Always cross-check bust and hip centimeters when switching between US brands like Torrid and UK retailers like ASOS Curve or M&S.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Plus Size Converter', path: '/plus-size-converter/' },
+      { name: 'Women US to UK', path: '/plus-size-converter/women-us-to-uk/' },
+    ],
+    faqs: [
+      {
+        question: 'What is a US 2X in UK plus size?',
+        answer:
+          'A US 2X (typically 18W–20W) matches a UK 22–24 across most mainstream UK curve brands including ASOS Curve and Marks & Spencer.',
+      },
+      {
+        question: 'Are UK and AU plus sizes the same?',
+        answer:
+          'Yes. UK and Australian (AU) women’s plus-size numbers map 1:1, so a UK 24 equals an AU 24 and roughly a US 20W.',
+      },
+      {
+        question: 'Why does ASOS Curve sometimes feel smaller than US brands?',
+        answer:
+          'Many UK retailers draft woven garments with less stretch ease through the bust and upper arm than US retailers like Lane Bryant or Old Navy Plus.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Women Plus US to EU', href: '/plus-size-converter/women-us-to-eu/', meta: 'EU 42–64' },
+      { label: 'Torrid Size Chart', href: '/plus-size-converter/torrid-size-chart/', meta: '00–6 Numeric' },
+      { label: 'Plus Size Bra (38–54)', href: '/plus-size-converter/plus-size-bra-chart/', meta: 'D–K Cups' },
+    ],
+    trendingLinks: TRENDING_PLUS_SIZE_CONVERSIONS.slice(0, 6),
+  },
+  {
+    path: '/plus-size-converter/women-us-to-eu/',
+    pageType: 'converter',
+    category: 'plus-size',
+    subCategory: 'women-tops',
+    defaultFrom: 'us',
+    defaultTo: 'eu',
+    defaultValIndex: 4,
+    h1: "Women's Plus Size US to EU Converter & Sizing Chart",
+    title: "Women's Plus Size US to EU Converter & Sizing Chart",
+    description:
+      "Convert US women's plus sizes 12W–34W (0X–6X) to EU 42–64, IT, FR, and AU sizes with bust, waist, and hip specs in centimeters and inches instantly.",
+    quickAnswer:
+      'A **US Plus 18W (1X–2X)** equals **EU 48–50**, **US 20W (2X)** equals **EU 50–52**, and **US 24W (3X)** equals **EU 54–56**. Italian (IT) tags usually read 4 numbers higher than EU, while French (FR) tags read 2 numbers higher than EU.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Plus Size Converter', path: '/plus-size-converter/' },
+      { name: 'Women US to EU', path: '/plus-size-converter/women-us-to-eu/' },
+    ],
+    faqs: [
+      {
+        question: 'What is EU 52 in US plus size?',
+        answer:
+          'EU 52 corresponds to roughly US 20W (2X), UK 24, and a 122–125 cm bust / 104–107 cm waist measurement depending on garment ease.',
+      },
+      {
+        question: 'How do Italian and French plus sizes differ from EU?',
+        answer:
+          'Add +2 to an EU tag for France (FR) and +4 for Italy (IT). Thus EU 50 converts to roughly FR 52 and IT 54.',
+      },
+      {
+        question: 'Does H&M+ run true to EU sizing?',
+        answer:
+          'H&M+ runs slightly straighter through the hip than US-first curve brands, so shoppers with fuller hips often verify hip centimeters first.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Women Plus US to UK', href: '/plus-size-converter/women-us-to-uk/', meta: 'UK 14–36' },
+      { label: 'Torrid Size Chart', href: '/plus-size-converter/torrid-size-chart/', meta: '00–6 Numeric' },
+      { label: 'Plus Size Hub', href: '/plus-size-converter/', meta: 'All Scales' },
+    ],
+    trendingLinks: TRENDING_PLUS_SIZE_CONVERSIONS.slice(0, 6),
+  },
+  {
+    path: '/plus-size-converter/torrid-size-chart/',
+    pageType: 'brand',
+    category: 'plus-size',
+    subCategory: 'women-dresses',
+    defaultFrom: 'torrid',
+    defaultTo: 'us',
+    defaultValIndex: 4,
+    h1: 'Torrid Size Chart – Convert 00–6 to US, UK, EU & CM',
+    title: 'Torrid Size Chart – Convert 00–6 to US, UK & EU Fit',
+    description:
+      'Instant Torrid size chart mapping numeric sizes 00 through 6 directly to US 10–30, UK 14–34, EU 42–62, AU, India, and bust, waist, and hip cm specs.',
+    quickAnswer:
+      'Torrid uses a unique **00 to 6** numeric scale: **00 = US 10 (M/L)**, **0 = US 12 (L)**, **1 = US 14–16 (1X)**, **2 = US 18–20 (2X)**, **3 = US 22–24 (3X)**, **4 = US 26 (4X)**, **5 = US 28 (5X)**, and **6 = US 30 (6X)**.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Plus Size Converter', path: '/plus-size-converter/' },
+      { name: 'Torrid Size Chart', path: '/plus-size-converter/torrid-size-chart/' },
+    ],
+    faqs: [
+      {
+        question: 'What size is a Torrid 2 in regular US numbers?',
+        answer:
+          'A Torrid Size 2 equals US 18–20 (2X), UK 22–24, and EU 50–52, fitting roughly a 122 cm (48") bust and 132 cm (52") hip.',
+      },
+      {
+        question: 'Is Torrid 00 considered plus size?',
+        answer:
+          'Torrid 00 maps to a US 10 (Medium/Large) with curvier hip and bust proportions than standard straight-size Misses 10.',
+      },
+      {
+        question: 'How does Torrid compare to Lane Bryant sizing?',
+        answer:
+          'Lane Bryant runs slightly more relaxed in knitwear; many shoppers wear Torrid 2 in dresses and either 18/20 or 16/18 at Lane Bryant.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Women Plus US to UK', href: '/plus-size-converter/women-us-to-uk/', meta: 'UK 14–36' },
+      { label: 'Women Plus US to EU', href: '/plus-size-converter/women-us-to-eu/', meta: 'EU 42–64' },
+      { label: 'Plus Size Bra (38–54)', href: '/plus-size-converter/plus-size-bra-chart/', meta: 'D–K Cups' },
+    ],
+    trendingLinks: TRENDING_PLUS_SIZE_CONVERSIONS.slice(0, 6),
+  },
+  {
+    path: '/plus-size-converter/big-and-tall-chart/',
+    pageType: 'converter',
+    category: 'big-tall',
+    subCategory: 'big-shirts',
+    defaultFrom: 'us',
+    defaultTo: 'eu',
+    defaultValIndex: 1,
+    h1: "Men's Big & Tall Size Chart – 1XL–6XL, Tall & Suits",
+    title: "Men's Big & Tall Size Chart – 1XL–6XL, Tall & Suits",
+    description:
+      "Convert men's Big & Tall shirts (1XL–6XL, 2XB–6XB, LT–4XLT), suit jackets (46–64 US/EU), and jeans waists (38–60 inches) with chest and neck charts.",
+    quickAnswer:
+      'In **Men’s Big & Tall**, **Big (`1XL–6XL / 2XB–6XB`)** adds chest and midsection room at standard heights, while **Tall (`LT–4XLT`)** adds **+2" torso length and +1.5" sleeves** for men 6\'2" and taller. A **US 50 suit jacket** equals **EU 60**.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Plus Size Converter', path: '/plus-size-converter/' },
+      { name: 'Big & Tall Chart', path: '/plus-size-converter/big-and-tall-chart/' },
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between 2XL and 2XB?',
+        answer:
+          'A 2XB ("Big") carries extra room through the chest, stomach, and armhole compared to standard retail 2XL, ideal for relaxed waist fit.',
+      },
+      {
+        question: 'How tall do you need to be for XLT or 2XLT shirts?',
+        answer:
+          'Tall (T) cuts generally suit frames 6\'2" (188 cm) and taller, adding roughly 2 inches to hem length and 1.5 inches to sleeves.',
+      },
+      {
+        question: 'How do US suit jacket numbers convert to EU?',
+        answer:
+          'Add +10 to the US/UK chest number to get the European suit size. For example, US 48 converts to EU 58 and US 54 converts to EU 64.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Wide Shoe Width Chart', href: '/plus-size-converter/wide-shoe-width-chart/', meta: '2E / 4E / 6E' },
+      { label: "Levi's Waist Chart", href: '/brand-size/levis-waist-chart/', meta: 'Denim Fit' },
+      { label: 'Plus Size Hub', href: '/plus-size-converter/', meta: 'All Scales' },
+    ],
+    trendingLinks: TRENDING_PLUS_SIZE_CONVERSIONS.slice(0, 6),
+  },
+  {
+    path: '/plus-size-converter/wide-shoe-width-chart/',
+    pageType: 'converter',
+    category: 'plus-size',
+    subCategory: 'wide-shoe',
+    defaultFrom: 'us',
+    defaultTo: 'uk',
+    defaultValIndex: 4,
+    h1: 'Wide-Fit Shoe Width Chart – 2E, 4E, 6E & CM Guide',
+    title: 'Wide Shoe Width Chart – 2E, 4E, 6E & Foot Fit Guide',
+    description:
+      'Compare Narrow (2A/B), Standard (B/D), Wide (D/2E), Extra Wide (2E/4E), and XX-Wide (6E) shoe widths alongside US, UK, EU, and cm foot length sizes.',
+    quickAnswer:
+      'Standard retail width is **B (Women) / D (Men)**. Step up to **Wide (`D` Women / `2E` Men)** for roughly **+0.6 cm** extra forefoot room, **Extra Wide (`2E / 4E`)** for **+1.2 cm**, and **XX-Wide (`6E`)** for **+1.8 cm** across the ball of the foot.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Plus Size Converter', path: '/plus-size-converter/' },
+      { name: 'Wide Shoe Width Chart', path: '/plus-size-converter/wide-shoe-width-chart/' },
+    ],
+    faqs: [
+      {
+        question: 'Is 2E wider than D in shoes?',
+        answer:
+          'Yes. For men, D is Standard/Medium while 2E (EE) is Wide and 4E is Extra Wide. For women, B is Medium, D is Wide, and 2E is Extra Wide.',
+      },
+      {
+        question: 'Should I size up in length if I have wide feet?',
+        answer:
+          'No—sizing up in length leaves excess heel slip. Choose your true CM foot length paired with a Wide (2E) or Extra Wide (4E) last from New Balance or Brooks.',
+      },
+      {
+        question: 'Which running brands stock true 4E and 6E widths?',
+        answer:
+          'New Balance, Brooks, Asics, and Skechers consistently produce genuine 2E, 4E, and select 6E trainers built on wider platforms.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Wide-Calf Boot Chart', href: '/plus-size-converter/wide-calf-boot-chart/', meta: '34–50+ cm' },
+      { label: 'Nike to New Balance', href: '/brand-size/nike-to-new-balance/', meta: 'Wide Fit Check' },
+      { label: 'Shoe Size Converter', href: '/shoe-size-converter/', meta: 'Length Chart' },
+    ],
+    trendingLinks: TRENDING_PLUS_SIZE_CONVERSIONS.slice(0, 6),
+  },
+  {
+    path: '/plus-size-converter/wide-calf-boot-chart/',
+    pageType: 'converter',
+    category: 'plus-size',
+    subCategory: 'wide-calf',
+    defaultFrom: 'cm',
+    defaultTo: 'us',
+    defaultValIndex: 4,
+    h1: 'Wide-Calf Boot Size Chart – Standard to Extra Wide',
+    title: 'Wide-Calf Boot Size Chart – Standard to Extra Wide',
+    description:
+      'Measure your calf in cm or inches to match Standard (34–38 cm), Wide Calf (39–43 cm), and Extra Wide Calf (44–50+ cm) tall boot shafts with ease.',
+    quickAnswer:
+      'Measure the fullest part of your bare calf (or over jeans). **Standard Calf** boots fit **34–38 cm (13.4"–15.0")**, **Wide Calf (WC)** fits **39–43 cm (15.4"–16.9")**, and **Extra Wide Calf (XW)** fits **44–50+ cm (17.3"–19.7"+)** shaft circumferences.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Plus Size Converter', path: '/plus-size-converter/' },
+      { name: 'Wide-Calf Boot Chart', path: '/plus-size-converter/wide-calf-boot-chart/' },
+    ],
+    faqs: [
+      {
+        question: 'Where should I measure my calf for tall boots?',
+        answer:
+          'Sit with feet flat on the floor and measure around the widest muscle point of each calf while wearing the socks or jeans you plan to tuck in.',
+      },
+      {
+        question: 'What if my left and right calves differ in size?',
+        answer:
+          'Order the boot width tier that accommodates your larger calf and look for styles with concealed elastic goring panels for a tailored hold.',
+      },
+      {
+        question: 'Do Wide Calf boots also have a Wide foot bed?',
+        answer:
+          'Not always. Some brands widen only the shaft while keeping a standard foot width—check for "WW / Wide Foot + Wide Calf" labels when you need both.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Wide Shoe Width Chart', href: '/plus-size-converter/wide-shoe-width-chart/', meta: '2E / 4E / 6E' },
+      { label: 'Torrid Size Chart', href: '/plus-size-converter/torrid-size-chart/', meta: 'Wide-Calf Boots' },
+      { label: 'Plus Size Hub', href: '/plus-size-converter/', meta: 'All Scales' },
+    ],
+    trendingLinks: TRENDING_PLUS_SIZE_CONVERSIONS.slice(0, 6),
+  },
+  {
+    path: '/plus-size-converter/plus-size-bra-chart/',
+    pageType: 'converter',
+    category: 'plus-size',
+    subCategory: 'plus-bra',
+    defaultFrom: 'us',
+    defaultTo: 'eu',
+    defaultValIndex: 2,
+    h1: 'Plus Size Bra Converter – Bands 38–54 & Cups D–K',
+    title: 'Plus Size Bra Size Converter – Bands 38–54 & Cups D–K',
+    description:
+      'Convert extended plus-size bra bands (US/UK 38–54, EU 85–125, FR 100–140, AU 16–32) and cups D through K with an instant sister-size fit calculator.',
+    quickAnswer:
+      'Extended plus-size bands convert cleanly: **US/UK 42 = EU 95 = FR 110 = AU 20 = India 42**. Note that US and UK cup letters diverge after DD—for example, a **US 42DDD/F** matches a **UK 42E** and **EU 95F**.',
+    breadcrumb: [
+      { name: 'Home', path: '/' },
+      { name: 'Plus Size Converter', path: '/plus-size-converter/' },
+      { name: 'Plus Size Bra Chart', path: '/plus-size-converter/plus-size-bra-chart/' },
+    ],
+    faqs: [
+      {
+        question: 'Why do US and UK plus-size cup letters differ past DD?',
+        answer:
+          'UK sizing uses double letters (DD, E, F, FF, G, GG, H), whereas US brands progress singly (DD, DDD/F, G, H, I, J, K). A US H cup equals a UK FF cup.',
+      },
+      {
+        question: 'How do sister sizes work in extended bands like 42–50?',
+        answer:
+          'Go down one band and up one cup (e.g., 44DDD → 42G) for a firmer band with identical cup volume, or up one band and down one cup (44DDD → 46DD) for comfort.',
+      },
+      {
+        question: 'Where does most bra support come from in larger cups?',
+        answer:
+          'Roughly 80% of lift should come from a snug, level band resting parallel to the floor—not from over-tightened shoulder straps.',
+      },
+    ],
+    adjacentLinks: [
+      { label: 'Standard Bra Converter', href: '/bra-size-converter/', meta: 'Bands 30–46' },
+      { label: 'Torrid Size Chart', href: '/plus-size-converter/torrid-size-chart/', meta: 'Plus Fit' },
+      { label: 'Plus Size Hub', href: '/plus-size-converter/', meta: 'All Scales' },
+    ],
+    trendingLinks: TRENDING_PLUS_SIZE_CONVERSIONS.slice(0, 6),
   },
   // Trust & Legal Pages (no ads rendered)
   {

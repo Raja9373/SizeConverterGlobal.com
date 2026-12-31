@@ -1,0 +1,141 @@
+const LIVE_ORIGIN = process.env.SITE_URL || 'https://www.sizeconverterglobal.com';
+const NON_WWW_ORIGIN = LIVE_ORIGIN.replace('://www.', '://');
+
+const errors = [];
+const warnings = [];
+
+function pass(msg) {
+  console.log(`  PASS  ${msg}`);
+}
+function fail(msg) {
+  console.error(`  FAIL  ${msg}`);
+  errors.push(msg);
+}
+function warn(msg) {
+  console.warn(`  WARN  ${msg}`);
+  warnings.push(msg);
+}
+
+async function checkRoute200(pathname, validate) {
+  const url = `${LIVE_ORIGIN}${pathname}`;
+  try {
+    const res = await fetch(url, { redirect: 'manual' });
+    if (res.status !== 200) {
+      fail(`${pathname} returned HTTP ${res.status} (expected 200)`);
+      return;
+    }
+    const contentType = res.headers.get('content-type') || '';
+    const body = await res.text();
+    pass(`${pathname} -> 200 OK (${contentType})`);
+    if (validate) validate({ contentType, body, headers: res.headers });
+  } catch (err) {
+    fail(`${pathname} request failed: ${err.message}`);
+  }
+}
+
+async function checkNonWwwRedirect() {
+  if (NON_WWW_ORIGIN === LIVE_ORIGIN) {
+    warn('Skipping non-www redirect test (custom SITE_URL has no www prefix)');
+    return;
+  }
+  try {
+    const res = await fetch(`${NON_WWW_ORIGIN}/`, { redirect: 'manual' });
+    const loc = res.headers.get('location') || '';
+    if ((res.status === 301 || res.status === 308) && loc.startsWith(LIVE_ORIGIN)) {
+      pass(`Non-www single-hop redirect: ${res.status} -> ${loc}`);
+    } else {
+      fail(`Non-www redirect unexpected: HTTP ${res.status}, Location: "${loc}"`);
+    }
+  } catch (err) {
+    fail(`Non-www redirect check failed: ${err.message}`);
+  }
+}
+
+console.log(`Running live smoke test against ${LIVE_ORIGIN}\n`);
+
+// 1. Key HTML & Localized routes
+for (const route of [
+  '/',
+  '/hi/',
+  '/ar/',
+  '/es/',
+  '/shoe-size-converter/',
+  '/brand-size/nike-to-adidas/',
+  '/plus-size-converter/',
+  '/plus-size-converter/torrid-size-chart/',
+]) {
+  await checkRoute200(route, ({ contentType, body }) => {
+    if (!contentType.includes('text/html')) {
+      fail(`${route} expected text/html, got ${contentType}`);
+    }
+    if (route === '/ar/') {
+      if (/dir=["']rtl["']/i.test(body)) {
+        pass('/ar/ raw HTML includes dir="rtl"');
+      } else {
+        fail('/ar/ raw HTML missing dir="rtl"');
+      }
+    }
+  });
+}
+
+// 2. Embed mode check (verify query parameter route responds cleanly and contains no AdSense script tags)
+await checkRoute200('/?cat=shoes&gender=men&from=us&val=10&embed=true', ({ body }) => {
+  if (!body.includes('adsbygoogle.js') && !body.includes('<ins class="adsbygoogle"')) {
+    pass('?embed=true response has no active AdSense ad units');
+  } else {
+    fail('?embed=true response contains active AdSense ad markup');
+  }
+});
+
+// 3. Static crawler & monetization files (must NOT be caught by SPA index.html rewrite)
+await checkRoute200('/ads.txt', ({ contentType, body }) => {
+  if (!contentType.includes('text/plain')) {
+    fail(`/ads.txt wrong Content-Type: ${contentType}`);
+  }
+  if (body.includes('pub-9048615701580913') && !body.toLowerCase().includes('<html')) {
+    pass('/ads.txt contains pub-9048615701580913 and is plain text');
+  } else {
+    fail('/ads.txt content invalid or caught by SPA rewrite');
+  }
+});
+
+await checkRoute200('/robots.txt', ({ contentType, body }) => {
+  if (!contentType.includes('text/plain')) {
+    fail(`/robots.txt wrong Content-Type: ${contentType}`);
+  }
+  if (body.includes('Sitemap:') && !body.toLowerCase().includes('<html')) {
+    pass('/robots.txt contains Sitemap directive and is plain text');
+  } else {
+    fail('/robots.txt content invalid or caught by SPA rewrite');
+  }
+});
+
+await checkRoute200('/sitemap.xml', ({ contentType, body }) => {
+  if (!contentType.includes('xml')) {
+    fail(`/sitemap.xml wrong Content-Type: ${contentType}`);
+  }
+  if (body.includes('<sitemapindex') && !body.toLowerCase().includes('<html')) {
+    pass('/sitemap.xml is a valid XML sitemapindex');
+  } else {
+    fail('/sitemap.xml content invalid or caught by SPA rewrite');
+  }
+});
+
+// 4. Visual social assets
+for (const asset of ['/og-image.png', '/pin-shoe-chart.png']) {
+  await checkRoute200(asset, ({ contentType }) => {
+    if (contentType.includes('image/png')) {
+      pass(`${asset} served with image/png`);
+    } else {
+      fail(`${asset} wrong Content-Type: ${contentType}`);
+    }
+  });
+}
+
+// 5. Non-www -> www single-hop redirect
+await checkNonWwwRedirect();
+
+console.log(`\nSmoke test summary: ${errors.length} failed, ${warnings.length} warnings.`);
+if (errors.length > 0) {
+  process.exit(1);
+}

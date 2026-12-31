@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, Download } from 'lucide-react';
 import { AdSlot } from './components/AdSlot';
 import { BrandMatcher } from './components/BrandMatcher';
 import { ComparisonTable } from './components/ComparisonTable';
@@ -11,7 +11,11 @@ import { LegalContent } from './components/LegalContent';
 import { UniversalConverter } from './components/UniversalConverter';
 import { VisualRuler } from './components/VisualRuler';
 import { getDataset, getSubCategory } from './data';
-import { findRouteConfig } from './data/seoRoutes';
+import {
+  findRouteConfig,
+  TRENDING_GLOBAL_CONVERSIONS,
+  TRENDING_PLUS_SIZE_CONVERSIONS,
+} from './data/seoRoutes';
 import {
   REGIONS,
   type FamilyMemberSize,
@@ -55,7 +59,17 @@ function parseInitialParams() {
 
   const embedMode = params.get('embed') === 'true';
   const catParam = params.get('cat') as SizeCategory | null;
-  const validCats: SizeCategory[] = ['shoes', 'clothing', 'bra', 'ring', 'hat', 'glove', 'belt'];
+  const validCats: SizeCategory[] = [
+    'shoes',
+    'clothing',
+    'plus-size',
+    'big-tall',
+    'bra',
+    'ring',
+    'hat',
+    'glove',
+    'belt',
+  ];
   const category: SizeCategory =
     catParam && validCats.includes(catParam) ? catParam : route.category ?? 'shoes';
 
@@ -611,7 +625,183 @@ export default function App() {
                 </div>
               </section>
 
-              {/* 7. Internal Links Block: Adjacent Sizes & Trending Conversions */}
+              {/* 6.5. Adjacent Sizes & Related Brands Interactive Hop Bar */}
+              {!currentRoute.isLegalPage && (
+                <section
+                  aria-label="Adjacent Sizes & Related Brands"
+                  className="no-print rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                        Adjacent Sizes &amp; Related Brands
+                      </h2>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        Jump cleanly between neighboring sizes or compare competing brand lasts.
+                      </p>
+                    </div>
+                    {category === 'shoes' && (
+                      <a
+                        href="/pin-shoe-chart.png"
+                        download="sizeconverterglobal-shoe-chart.png"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 self-start"
+                      >
+                        <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        Save Pinterest Shoe Chart (PNG)
+                      </a>
+                    )}
+                  </div>
+
+                  {/* Adjacent size quick stepper */}
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {selectedIndex > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedIndex(selectedIndex - 1)}
+                        className="num-tabular inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 font-mono text-xs font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-emerald-500 transition-colors cursor-pointer"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
+                        {REGIONS[fromRegion].shortLabel}{' '}
+                        {activeSub.rows[selectedIndex - 1]?.values[fromRegion] ??
+                          activeSub.rows[selectedIndex - 1]?.measureCm}
+                      </button>
+                    )}
+
+                    <span className="num-tabular inline-flex h-9 items-center rounded-lg bg-emerald-600 px-3.5 font-mono text-xs font-bold text-white">
+                      {REGIONS[fromRegion].shortLabel} {activeRow.values[fromRegion] ?? activeRow.measureCm}
+                      <span className="mx-1.5 opacity-70">=</span>
+                      {REGIONS[toRegion].shortLabel} {activeRow.values[toRegion] ?? '—'}
+                    </span>
+
+                    {selectedIndex < activeSub.rows.length - 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedIndex(selectedIndex + 1)}
+                        className="num-tabular inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 font-mono text-xs font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-emerald-500 transition-colors cursor-pointer"
+                      >
+                        {REGIONS[fromRegion].shortLabel}{' '}
+                        {activeSub.rows[selectedIndex + 1]?.values[fromRegion] ??
+                          activeSub.rows[selectedIndex + 1]?.measureCm}
+                        <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Related competing brand links */}
+                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-100 pt-3.5 text-xs dark:border-slate-800">
+                    {(category === 'plus-size' || category === 'big-tall'
+                      ? [
+                          { label: 'Women Plus US to UK', href: '/plus-size-converter/women-us-to-uk/' },
+                          { label: 'Women Plus US to EU', href: '/plus-size-converter/women-us-to-eu/' },
+                          { label: 'Torrid Size Chart', href: '/plus-size-converter/torrid-size-chart/' },
+                          { label: 'Big & Tall Chart', href: '/plus-size-converter/big-and-tall-chart/' },
+                          { label: 'Wide Shoe Width Chart', href: '/plus-size-converter/wide-shoe-width-chart/' },
+                          { label: 'Wide-Calf Boot Chart', href: '/plus-size-converter/wide-calf-boot-chart/' },
+                          { label: 'Plus Size Bra (38–54)', href: '/plus-size-converter/plus-size-bra-chart/' },
+                        ]
+                      : category === 'clothing'
+                      ? [
+                          { label: 'Zara to H&M', href: '/brand-size/zara-to-hm/' },
+                          { label: "Levi's Waist Chart", href: '/brand-size/levis-waist-chart/' },
+                          { label: "Levi's to Uniqlo", href: '/brand-size/levis-to-uniqlo/' },
+                          { label: 'Plus Size Converter', href: '/plus-size-converter/' },
+                          { label: 'Belt Size Converter', href: '/belt-size-converter/' },
+                        ]
+                      : [
+                          { label: 'Nike to Adidas', href: '/brand-size/nike-to-adidas/' },
+                          { label: 'Nike to New Balance', href: '/brand-size/nike-to-new-balance/' },
+                          { label: 'Converse to Vans', href: '/brand-size/converse-to-vans/' },
+                          { label: 'Asics to Nike', href: '/brand-size/asics-to-nike/' },
+                          { label: 'Crocs Size Chart', href: '/brand-size/crocs-size-chart/' },
+                          { label: 'Birkenstock Size Chart', href: '/brand-size/birkenstock-size-chart/' },
+                          { label: 'Wide Shoe Width Chart', href: '/plus-size-converter/wide-shoe-width-chart/' },
+                        ]
+                    ).map((bLink) => (
+                      <a
+                        key={bLink.href}
+                        href={bLink.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavigate(bLink.href);
+                        }}
+                        className="font-medium text-indigo-700 hover:text-indigo-900 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300"
+                      >
+                        {bLink.label} →
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* 7. Trending Global & Plus Size Conversions (on `/`) */}
+              {routePath === '/' && (
+                <section
+                  aria-label="Trending Global Conversions"
+                  className="no-print rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+                >
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                    <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                      Trending Global Conversions
+                    </h2>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                      Top 16 highest-demand charts &amp; brand matchers
+                    </span>
+                  </div>
+                  <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
+                    {TRENDING_GLOBAL_CONVERSIONS.map((item) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavigate(item.href);
+                        }}
+                        className="group flex flex-col border-b border-slate-100 py-2.5 last:border-0 lg:last:border-b dark:border-slate-800/70"
+                      >
+                        <span className="text-sm font-medium text-slate-900 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-400 transition-colors">
+                          {item.label}
+                        </span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                          {item.meta}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                      <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                        Trending Plus Size &amp; Wide-Fit Conversions
+                      </h3>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                        Curves, Big &amp; Tall, Torrid, 2E/4E/6E &amp; Wide-Calf Boots
+                      </span>
+                    </div>
+                    <div className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-4">
+                      {TRENDING_PLUS_SIZE_CONVERSIONS.map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNavigate(item.href);
+                          }}
+                          className="group flex flex-col border-b border-slate-100 py-2.5 last:border-0 lg:last:border-b dark:border-slate-800/70"
+                        >
+                          <span className="text-sm font-medium text-slate-900 group-hover:text-emerald-700 dark:text-slate-100 dark:group-hover:text-emerald-400 transition-colors">
+                            {item.label}
+                          </span>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                            {item.meta}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {/* 8. Internal Links Block: Adjacent Routes & Trending Conversions */}
               <section className="no-print grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                   <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
@@ -689,6 +879,9 @@ export default function App() {
                       {[
                         { label: 'Shoe Size Converter', path: '/shoe-size-converter/' },
                         { label: 'Clothing Size Converter', path: '/clothing-size-converter/' },
+                        { label: 'Plus Size Converter', path: '/plus-size-converter/' },
+                        { label: 'Big & Tall Size Chart', path: '/plus-size-converter/big-and-tall-chart/' },
+                        { label: 'Torrid Size Chart (00–6)', path: '/plus-size-converter/torrid-size-chart/' },
                         { label: 'Bra Size Converter', path: '/bra-size-converter/' },
                         { label: 'Ring Size Converter', path: '/ring-size-converter/' },
                         { label: 'Hat Size Converter', path: '/hat-size-converter/' },

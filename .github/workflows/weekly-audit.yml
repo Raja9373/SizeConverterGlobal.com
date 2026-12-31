@@ -54,13 +54,22 @@ jobs:
               "urlList": [
                 "https://www.sizeconverterglobal.com/",
                 "https://www.sizeconverterglobal.com/shoe-size-converter/",
+                "https://www.sizeconverterglobal.com/shoe-size-converter/us-to-uk/men/",
+                "https://www.sizeconverterglobal.com/shoe-size-converter/us-to-eu/women/",
                 "https://www.sizeconverterglobal.com/clothing-size-converter/",
                 "https://www.sizeconverterglobal.com/bra-size-converter/",
                 "https://www.sizeconverterglobal.com/ring-size-converter/",
                 "https://www.sizeconverterglobal.com/hat-size-converter/",
+                "https://www.sizeconverterglobal.com/glove-size-converter/",
                 "https://www.sizeconverterglobal.com/belt-size-converter/",
                 "https://www.sizeconverterglobal.com/brand-size/nike-to-adidas/",
+                "https://www.sizeconverterglobal.com/brand-size/nike-to-new-balance/",
+                "https://www.sizeconverterglobal.com/brand-size/converse-to-vans/",
+                "https://www.sizeconverterglobal.com/brand-size/asics-to-nike/",
+                "https://www.sizeconverterglobal.com/brand-size/crocs-size-chart/",
+                "https://www.sizeconverterglobal.com/brand-size/birkenstock-size-chart/",
                 "https://www.sizeconverterglobal.com/brand-size/zara-to-hm/",
-                "https://www.sizeconverterglobal.com/brand-size/levis-waist-chart/"
+                "https://www.sizeconverterglobal.com/brand-size/levis-waist-chart/",
+                "https://www.sizeconverterglobal.com/brand-size/levis-to-uniqlo/"
               ]
             }' || true
